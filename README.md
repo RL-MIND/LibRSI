@@ -171,7 +171,7 @@ Look for `COMPLETE`. Under `$RUN/native/`, each `round-*/decision.json` records 
 
 ## Acknowledgments
 
-We thank the LLM **innovation team at Ant Group** digital (蚂蚁集团数字科技大模型技术创新部) for their technical guidance and for providing computing resources for the LibRSI experiments.
+We thank **LingDT Team, Ant Digital Technologies, Ant Group** for their technical guidance and for providing computing resources for the LibRSI experiments.
 
 ---
 

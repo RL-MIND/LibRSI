@@ -171,7 +171,7 @@ cat "$RUN/native/STATUS.json"
 
 ## 致谢
 
-感谢**蚂蚁集团数字科技大模型技术创新部**为 LibRSI 项目提供技术指导和实验所需的算力支持。
+感谢 **LingDT Team, Ant Digital Technologies, Ant Group** 为 LibRSI 项目提供技术指导和实验所需的算力支持。
 
 ---
 
