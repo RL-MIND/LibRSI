@@ -1,0 +1,3 @@
+# Deprecated embedding-assisted preset. Fair Student-only experiments use no auxiliary model.
+# Kept as a compatibility alias; exact duplicate removal remains active in ACE.
+base: ace-harness-only.yaml

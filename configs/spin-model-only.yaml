@@ -1,0 +1,37 @@
+# Student-only Model reproduction, four outer SPIN iterations.
+base: ace-harness-only.yaml
+iterations: 4
+operators: [model]
+librsi:
+  selector:
+    name: model_only
+  operators:
+    harness:
+      name: decico_harness
+    model:
+      name: spin_model
+      params:
+        train_size: 128
+        val_size: 64
+        max_pairs: 256
+        max_validation_pairs: 64
+        beta: 0.1
+        learning_rate: 5.0e-7
+        epochs: 3
+        effective_batch_size: 8
+        max_length: 16384
+        temperature: 1.0
+        replay_history: true
+        lora_rank: 16
+        lora_alpha: 32
+        warmup_ratio: 0.1
+parallel_evaluation:
+  enabled: false
+training:
+  gpu: '3'
+  initialization: latest_accepted
+  max_training_hours: 12
+  gpu_wait_minutes: 30
+  gpu_training_reserve_mb: 16384
+# Must point to a NEW Student service owned by this development checkout.
+student_service_ownership: null

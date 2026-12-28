@@ -1,0 +1,6 @@
+base: decico-data-llambo-model-gpu1.yaml
+training:
+  gpu: '2'
+parallel_evaluation:
+  allowed_gpus: [2]
+  primary_gpus: [2]

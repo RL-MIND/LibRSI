@@ -1,0 +1,7 @@
+# Matched mutation surfaces for comparison with the restricted MetaRSI adapter.
+base: gepa.yaml
+librsi:
+  operators:
+    harness:
+      params:
+        components: [instructions_extra, memory.entries]

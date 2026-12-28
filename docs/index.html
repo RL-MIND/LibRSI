@@ -1,0 +1,1210 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self' data:">
+<title>LibRSI · Recursive Self-Improvement in AI Agents</title>
+<link rel="icon" href="assets/librsi-icon.svg">
+<style>
+*{box-sizing:border-box}
+body{background:#f6f8fa;color:#1f2328;margin:0;font:16px/1.58 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",Arial,sans-serif}
+header{background:white;border-bottom:1px solid #d1d9e0}
+nav,main,footer{width:min(1000px,96%);margin:auto}
+nav{display:flex;gap:14px;align-items:center}
+nav{min-height:68px;flex-wrap:wrap;padding:10px 4px;font-size:14px}
+nav .brand{font-size:20px;font-weight:680;display:flex;align-items:center;gap:8px;margin-right:auto}
+nav a{color:#374151;padding:5px 9px;border-radius:7px;font-weight:530}
+nav a.on{color:#055ab4;background:#eaf3ff}
+a{color:#0969da;cursor:pointer;text-decoration:none}
+a:hover{text-decoration:underline}
+nav a:hover{text-decoration:none;background:#f2f5f9}
+button,.button{font:inherit;cursor:pointer;border:1px solid #cdd5de;background:#f6f8fa;color:#263344;display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:6px;white-space:nowrap}
+button:hover{filter:brightness(.96)}
+main{margin-top:22px;border:1px solid #d0d7de;border-radius:10px;background:#fff;overflow:hidden}
+article{padding:30px 42px 36px;overflow-wrap:break-word}
+article>:first-child{margin-top:0}
+article>:last-child{margin-bottom:0}
+p,pre,ol,ul,table{margin:0 0 17px}
+article img{display:block;width:100%;height:auto}
+h1,h2,h3{letter-spacing:-.024em;line-height:1.27;margin:28px 0 16px;font-weight:620;scroll-margin:14px}
+h1,h2{border-bottom:1px solid #d8dee4;padding-bottom:8px}
+h1{font-size:30px}h2{font-size:24px}h3{font-size:20px}
+code,pre{font:14px/1.57 ui-monospace,SFMono-Regular,Consolas,monospace}
+code{background:#eff1f3;border-radius:5px;padding:2px 5px}
+pre{padding:16px;position:relative;background:#f6f8fa;border-radius:8px;overflow:auto}
+pre code{background:none;padding:0}
+table{border-collapse:collapse;display:block;overflow:auto;font-size:15px}
+td,th{border:1px solid #d0d7de;padding:8px 12px}
+tr:nth-child(even){background:#f6f8fa}
+th{font-weight:625}
+li+li{margin-top:5px}
+ol,ul{padding-left:1.6em}
+article p[align]{font-size:15px;line-height:1.9}
+footer{text-align:center;color:#647383;font-size:13px;margin:18px auto 28px}
+@media(max-width:720px){nav{gap:4px;justify-content:space-between;font-size:13px}.brand{width:100%}nav a{padding:5px}main{margin-top:12px}article{padding:16px;font-size:15px}article p[align]{font-size:13px}pre{padding:11px}pre,code{font-size:12px}pre button{display:none}table{font-size:14px}h2{font-size:21px}footer{font-size:12px}}
+blockquote{margin:22px 0 10px;border-left:4px solid #32808b;padding:2px 18px;color:#284555}
+blockquote p{margin:5px 0}
+article img[alt]:not(:first-child){margin-top:12px}
+article img[data-art]{cursor:zoom-in}
+dialog{width:min(1500px,98vw);max-width:98vw;padding:15px;border:0;border-radius:10px}
+dialog::backdrop{background:#091420ca}
+dialog img{max-width:100%;display:block;margin:12px auto 0;max-height:82vh;object-fit:contain}
+article table[role="presentation"]{display:table;table-layout:fixed;width:100%;margin:19px 0 24px;border-collapse:separate;border-spacing:0}
+article table[role="presentation"] td{padding:18px 25px 19px;border:1px solid #cfd8e3;border-radius:7px;line-height:1.6;font-size:16px}
+article table[role="presentation"] h3{font-size:20px;margin:0 0 8px}
+article table[role="presentation"] p{margin:0}
+@media(max-width:720px){article table[role="presentation"] td{padding:14px 12px;font-size:14px}article table[role="presentation"] h3{font-size:18px}}
+article .institutions{display:flex;align-items:center;justify-content:flex-end;gap:22px;padding:0 8px 0 0;margin:0 0 21px}
+article .institutions a{display:block;max-width:46%}
+article .institutions img[data-art]{display:block;cursor:pointer;height:auto}
+article .institutions a:first-child{width:156px}
+article .institutions a:last-child{width:144px}
+article .institutions a:focus-visible{outline:2px solid #0b70cf;outline-offset:4px}
+@media(max-width:720px){article .institutions{gap:14px;padding:0;margin:2px 0 14px}article .institutions a:first-child{width:122px}article .institutions a:last-child{width:113px}}
+ul.todo{list-style:none;padding:0;border:1px solid #d1d9e0;border-radius:9px;overflow:hidden}
+.todo li{position:relative;padding:14px 16px 14px 44px;margin:0}
+.todo li:last-child{padding:3px 16px 9px 44px;font-size:20px;color:#536781}.todo li+li{border-top:1px solid #d8dee4}
+.todo input{position:absolute;left:15px;top:18px;width:16px;height:16px;margin:0;padding:0;appearance:none;border:1.6px solid #8796a8;border-radius:4px;opacity:1}
+.todo input:checked{background:#187958;border-color:#187958}
+.todo input:checked:after{content:"";display:block;width:4px;height:8px;border:solid white;border-width:0 2px 2px 0;transform:rotate(45deg);margin:1px 4px}
+hr{height:1px;background:#d1d9e0;border:none;margin:26px 0 17px}
+@media(max-width:720px){.todo input{top:17px}}
+
+[hidden]{display:none!important}
+nav .brand img{display:block}
+article img[data-art]:focus-visible{outline:3px solid #0969da}
+dialog button{display:block;margin-left:auto}
+article h1,article h2,article h3{scroll-margin-top:16px}
+@media(max-width:720px){nav .brand{width:auto}nav{gap:5px}.brand img{height:24px;width:24px}nav a{font-size:13px}}
+</style></head><body>
+<header><nav><a class="brand" href="#en"><img width="30" height="30" alt="" src="assets/librsi-icon.svg">LibRSI</a>
+<a href="#en">English</a><a href="#zh">中文</a><a href="#en-architecture">Architecture</a><a href="#findings">Results</a><a href="#en-quickstart">Quickstart</a></nav></header>
+<main><article id="en" lang="en"><p align="right" class="institutions">
+<a href="https://www.nju.edu.cn/" rel="noopener noreferrer" target="_blank"><img alt="南京大学 · Nanjing University" data-art="" src="assets/nanjing-university.png" width="156"/></a>   
+  <a href="https://www.antgroup.com/" rel="noopener noreferrer" target="_blank"><img alt="蚂蚁集团 · Ant Group" data-art="" src="assets/ant-group.png" width="144"/></a>
+</p>
+<p><img alt="LibRSI — A unified framework for agent-level recursive self-improvement" data-art="" role="button" src="assets/librsi.svg" tabindex="0"/></p>
+<p align="center">
+<b>English</b> · <a href="#zh">简体中文</a>　 |　 <a href="#en-architecture">Architecture</a> · <a href="#en-supported-methods">Methods</a> · <a href="#en-findings">Findings</a> · <a href="#en-quickstart">Quickstart</a> · <a href="#en-whats-next">Roadmap</a> · <a href="#en-acknowledgments">Acknowledgments</a>
+</p>
+<table role="presentation">
+<tr><td align="center" width="100%">
+<h3 id="en-how-does-librsi-track-recursive-self-improvement-in-ai-agents">How does LibRSI track recursive self-improvement in AI agents?</h3>
+<p>Compare changes to <strong>training data</strong>, <strong>hyperparameters</strong> and the <strong>execution harness</strong> under one evaluation protocol. Follow each update from proposal to adoption, then measure how long its gains last on held-out tasks.</p>
+</td></tr>
+</table>
+<h2 id="en-why-comparisons-need-a-common-protocol">Why comparisons need a common protocol</h2>
+<p>In recursive self-improvement (RSI), the agent retained after one round generates the experience used in the next. The <strong>driving model</strong> shapes which failures it encounters and which fixes it can propose. The <strong>acceptance rule</strong> determines which fixes survive. Changing either can alter every subsequent round.</p>
+<p><img alt="How LibRSI holds the driving model and evaluation rule fixed within a comparison" data-art="" role="button" src="assets/comparison.png" tabindex="0"/></p>
+<p>For each model and benchmark, LibRSI starts methods from the same base model, uses the same task splits and applies the same acceptance rule. Methods within each update type have the same per-round budget for data, training trials or task executions.</p>
+<h2 id="en-architecture">Architecture</h2>
+<h3 id="en-what-can-change-in-one-round">What can change in one round?</h3>
+<p>An agent pairs a model with a <strong>harness</strong> that manages instructions, tool use, workflows and memory. A model-side method changes the weights while keeping the harness fixed. A harness-side method does the reverse.</p>
+<p><img alt="Trainable and frozen components, with the budget for each update type" data-art="" role="button" src="assets/pathway-interface.png" tabindex="0"/></p>
+<ul>
+<li><strong>Data</strong> · Add 128 distinct, verified examples under a fixed training recipe.</li>
+<li><strong>Hyperparameters</strong> · Try up to six recipes on the same training pool. Each trial starts from the round’s parent weights.</li>
+<li><strong>Harness</strong> · Revise how the agent acts with up to 256 task executions on the Improvement split.</li>
+</ul>
+<h3 id="en-how-does-an-update-reach-the-next-round">How does an update reach the next round?</h3>
+<p><img alt="The method interface, runtime controller and shared execution services" data-art="" role="button" src="assets/recursive-controller.png" tabindex="0"/></p>
+<ol>
+<li><strong>Method interface.</strong> Each method uses Improvement tasks and prior experience to nominate one complete agent or abstain.</li>
+<li><strong>Runtime controller.</strong> The candidate and parent attempt the same Validation tasks. The candidate replaces the parent only if it fixes more failures than it introduces. Otherwise the parent stays in place, including when no candidate is nominated.</li>
+<li><strong>Shared services.</strong> Common training tools and benchmark adapters execute the work. The run log links every decision to its checkpoint, harness and task outcomes.</li>
+</ol>
+<p>The retained agent starts the next round. <strong>Test</strong> measures the initial agent and each retained version. Its results stay out of search and selection.</p>
+<h2 id="en-supported-methods">Supported methods</h2>
+<p>Select a publication to read the paper.</p>
+<h3 id="en-model-side--training-data">Model-side · Training data</h3>
+<ul>
+<li><strong>Re-ReST</strong> <a href="https://aclanthology.org/2024.emnlp-main.861/" rel="noopener noreferrer" target="_blank">(EMNLP 2024)</a> · Reflection-Reinforced Self-Training for Language Agents</li>
+<li><strong>ToolGrad</strong> <a href="https://aclanthology.org/2026.findings-acl.950/" rel="noopener noreferrer" target="_blank">(Findings of ACL 2026)</a> · Efficient Tool-use Dataset Generation with Textual “Gradients”</li>
+</ul>
+<h3 id="en-model-side--hyperparameters">Model-side · Hyperparameters</h3>
+<ul>
+<li><strong>LLAMBO</strong> <a href="https://proceedings.iclr.cc/paper_files/paper/2024/hash/84b8d9fcb4e262fcd429544697e1e720-Abstract-Conference.html" rel="noopener noreferrer" target="_blank">(ICLR 2024)</a> · Large Language Models to Enhance Bayesian Optimization</li>
+<li><strong>DynMeanBO</strong> <a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/020e313d40a7c060ed07a10cef287750-Abstract-Conference.html" rel="noopener noreferrer" target="_blank">(ICLR 2026)</a> · Incorporating Expert Priors into Bayesian Optimization via Dynamic Mean Decay</li>
+</ul>
+<h3 id="en-harness-side--agent-behavior">Harness-side · Agent behavior</h3>
+<ul>
+<li><strong>GEPA</strong> <a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/0e9e708b6f48e14fd0ac29e167413f76-Abstract-Conference.html" rel="noopener noreferrer" target="_blank">(ICLR 2026)</a> · Reflective Prompt Evolution Can Outperform Reinforcement Learning</li>
+<li><strong>Meta-Harness</strong> <a href="https://arxiv.org/abs/2609.06396" rel="noopener noreferrer" target="_blank">(arXiv 2026)</a> · Harness-RSI from MetaRSI / RSI², adapted for LibRSI</li>
+<li><strong>ACE</strong> <a href="https://openreview.net/pdf?id=eC4ygDs02R" rel="noopener noreferrer" target="_blank">(ICLR 2026)</a> · Agentic Context Engineering: Evolving Contexts for Self-Improving Language Models</li>
+<li><strong>ReasoningBank</strong> <a href="https://openreview.net/pdf?id=jL7fwchScm" rel="noopener noreferrer" target="_blank">(ICLR 2026)</a> · Scaling Agent Self-Evolving with Reasoning Memory</li>
+</ul>
+<h2 id="en-findings">Findings</h2>
+<p>We compared eight methods on BFCL, ALFWorld and WebShop with two models and two seeds. The <strong>96 runs</strong> span <strong>576 rounds</strong>.</p>
+<h3 id="en-final-test-performance">Final Test performance</h3>
+<p><img alt="Final Test scores for eight methods on both models" data-art="" role="button" src="figures/Fig4-final-accuracy.png" tabindex="0"/></p>
+<p>Re-ReST led on all three benchmarks with Qwen3-4B. With Qwen3.5-35B-A3B, GEPA led on ALFWorld and WebShop. When did those gains appear?</p>
+<h3 id="en-how-gains-accumulate">How gains accumulate</h3>
+<p><img alt="Mean Test gains from round zero for model-side and harness-side updates" data-art="" role="button" src="figures/Fig5-round-gains.png" tabindex="0"/></p>
+<p>Each thin line follows one run from its initial score. The thick line averages 48 runs across both models. Model-side gains reached <strong>+5.30 percentage points by round 3</strong> and <strong>+6.02 by round 6</strong>. Harness-side gains reached +1.29 and +1.86. Qwen3-4B accounted for most of the difference.</p>
+<h3 id="en-which-updates-carried-forward">Which updates carried forward?</h3>
+<p><img alt="Number of updates accepted per run and reasons for retaining the parent" data-art="" role="button" src="figures/Fig6-update-history.png" tabindex="0"/></p>
+<p>The controller accepted at least two updates in <strong>31 of 48 model-side runs</strong> and <strong>7 of 48 harness-side runs</strong>. When the parent stayed in place, the most common reason was a failed Validation comparison on the model side and no nomination on the harness side.</p>
+<blockquote>
+<p><strong>Takeaway</strong> · Model-side methods reached 88% of their final mean gain by round 3. They also adopted multiple updates more often. LibRSI records both events separately, so a score change alone never counts as evidence of adoption.</p>
+</blockquote>
+<p><a href="#findings">Results and figure data</a> · <a href="#findings-decision-records">Decision data note</a></p>
+<h2 id="en-who-is-librsi-for">Who is LibRSI for?</h2>
+<ul>
+<li><strong>RSI researchers</strong> can compare model and harness updates under the same evaluation rule.</li>
+<li><strong>Agent developers</strong> can add an operator and test it alongside existing methods.</li>
+<li><strong>Evaluation teams</strong> can trace a run to distinguish a rejected proposal from a round with no proposal.</li>
+</ul>
+<p><strong>Help build the RSI community.</strong> Have a new operator, a benchmark, or a case where a validation win failed to carry over? <a href="https://github.com/RL-MIND/LibRSI/issues">Contribute a reproducible example</a> so others can test it under the same conditions.</p>
+<h2 id="en-quickstart">Quickstart</h2>
+<p>LibRSI supports <strong>Qwen3-4B</strong> and <strong>Qwen3.5-35B-A3B</strong> on <strong>BFCL</strong>, <strong>ALFWorld</strong> and <strong>WebShop</strong>. This example uses GEPA to improve Qwen3-4B’s prompts on BFCL over six rounds.</p>
+<h3 id="en-1-set-up-the-environment">1. Set up the environment</h3>
+<p>Use Linux with a CUDA GPU that supports BF16. From the repository root, install LibRSI, GEPA and vLLM in a Python 3.12 environment.</p>
+<pre><code class="language-bash">python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install -e . -r requirements-gepa.txt "vllm==0.17.1"
+</code></pre>
+<h3 id="en-2-configure-an-experiment">2. Configure an experiment</h3>
+<p>Choose a model, benchmark, method and seed. Supply the <a href="#guide-external-inputs">model weights and task splits</a> separately. Each benchmark uses three JSONL files.</p>
+<table>
+<thead>
+<tr>
+<th>Benchmark</th>
+<th style="text-align:right">Improvement (<code>improve.jsonl</code>)</th>
+<th style="text-align:right">Validation (<code>selection.jsonl</code>)</th>
+<th style="text-align:right">Test (<code>audit.jsonl</code>)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>BFCL</td>
+<td style="text-align:right">437</td>
+<td style="text-align:right">161</td>
+<td style="text-align:right">161</td>
+</tr>
+<tr>
+<td>ALFWorld</td>
+<td style="text-align:right">500</td>
+<td style="text-align:right">180</td>
+<td style="text-align:right">140</td>
+</tr>
+<tr>
+<td>WebShop</td>
+<td style="text-align:right">723</td>
+<td style="text-align:right">176</td>
+<td style="text-align:right">500</td>
+</tr>
+</tbody>
+</table>
+<p>Set <code>MODEL</code> to your <a href="https://huggingface.co/Qwen/Qwen3-4B" rel="noopener noreferrer" target="_blank">Qwen3-4B</a> directory and <code>SPLITS</code> to your BFCL files. Choose a fresh <code>RUN</code> directory for each experiment.</p>
+<pre><code class="language-bash">MODEL=/models/Qwen3-4B
+SPLITS=/data/bfcl/v1
+RUN="$PWD/.runtime/bfcl-gepa-4b-42"
+
+python -m librsi.operator_v1.configure \
+  --model Qwen3-4B --model-dir "$MODEL" \
+  --benchmark bfcl --method gepa --seed 42 \
+  --partitions "$SPLITS" --data-root "$SPLITS" \
+  --env-python "$(command -v python)" --train-python "$(command -v python)" \
+  --run-dir "$RUN" --gpu 0
+
+python q4_harness_runner.py --config "$RUN/config.json" \
+  --output "$RUN/check" --check
+</code></pre>
+<h3 id="en-3-run-and-evaluate">3. Run and evaluate</h3>
+<p>After <code>CHECK_OK</code>, <a href="#guide-start-the-quickstart-services">start the inference server and request proxy</a> in separate terminals. Return to this shell to verify live inference.</p>
+<pre><code class="language-bash">python q4_harness_runner.py --config "$RUN/config.json" \
+  --output "$RUN/smoke" --smoke
+</code></pre>
+<p>Once you see <code>SMOKE_OK</code> and your deployment team has issued <a href="#guide-gpu-execution"><code>$RUN/readiness.json</code></a>, launch the six rounds.</p>
+<pre><code class="language-bash">python q4_harness_runner.py --config "$RUN/config.json" --output "$RUN/native"
+python -m librsi.operator_v1.trace "$RUN/config.json" "$RUN/native"
+cat "$RUN/native/STATUS.json"
+</code></pre>
+<p>Look for <code>COMPLETE</code>. Under <code>$RUN/native/</code>, each <code>round-*/decision.json</code> records the update decision and Test metrics. The trace command writes <code>usage-summary.json</code>.</p>
+<h2 id="en-whats-next">What’s next</h2>
+<ul class="todo">
+<li><input checked="" disabled="" type="checkbox"/><strong>LibRSI v1</strong> · <a href="#findings">View results</a></li>
+<li><input disabled="" type="checkbox"/><strong>Technical report</strong> is coming soon.</li>
+<li><input disabled="" type="checkbox"/><strong>LibRSI v2</strong> · In progress</li>
+<li>…</li>
+</ul>
+<h2 id="en-acknowledgments">Acknowledgments</h2>
+<p>We thank the LLM <strong>innovation team at Ant Group</strong> digital (蚂蚁集团数字科技大模型技术创新部) for their technical guidance and for providing computing resources for the LibRSI experiments.</p>
+<hr/>
+<p><a href="#license">Apache 2.0</a> · <a href="#notices">Notices</a></p>
+</article><article id="zh" lang="zh-CN" hidden><p align="right" class="institutions">
+<a href="https://www.nju.edu.cn/" rel="noopener noreferrer" target="_blank"><img alt="南京大学 · Nanjing University" data-art="" src="assets/nanjing-university.png" width="156"/></a>   
+  <a href="https://www.antgroup.com/" rel="noopener noreferrer" target="_blank"><img alt="蚂蚁集团 · Ant Group" data-art="" src="assets/ant-group.png" width="144"/></a>
+</p>
+<p><img alt="LibRSI — 智能体递归自我改进的统一实验框架" data-art="" role="button" src="assets/librsi.svg" tabindex="0"/></p>
+<p align="center">
+<a href="#en">English</a> · <b>简体中文</b>　 |　 <a href="#zh-系统架构">系统架构</a> · <a href="#zh-支持的方法">方法目录</a> · <a href="#zh-实验发现">实验发现</a> · <a href="#zh-快速上手">快速上手</a> · <a href="#zh-后续计划">后续计划</a> · <a href="#zh-致谢">致谢</a>
+</p>
+<table role="presentation">
+<tr><td align="center" width="100%">
+<h3 id="zh-librsi-如何追踪智能体的递归自我改进">LibRSI 如何追踪智能体的递归自我改进？</h3>
+<p>在相同的评测规则下，比较<strong>训练数据、超参数和执行框架</strong>三类更新。逐轮查看智能体采纳了哪些改动，再用独立测试集检验收益能否延续。</p>
+</td></tr>
+</table>
+<h2 id="zh-为什么需要统一的比较条件">为什么需要统一的比较条件？</h2>
+<p>在递归自我改进（RSI）中，这一轮保留的智能体会产生下一轮学习所用的经验。<strong>驱动模型</strong>影响智能体会遇到哪些失败、能提出哪些修正。<strong>采纳规则</strong>决定哪些修正会进入下一轮。两者中任何一项发生变化，都可能改变后续的演化过程。</p>
+<p><img alt="LibRSI 如何在相同的驱动模型和评测规则下比较不同方法" data-art="" role="button" src="assets/comparison.png" tabindex="0"/></p>
+<p>因此，在同一模型和基准上比较方法时，LibRSI 统一起始模型、任务划分和采纳规则。对于同一类更新，框架还统一每轮可用的资源预算。</p>
+<h2 id="zh-系统架构">系统架构</h2>
+<h3 id="zh-每一轮可以改变什么">每一轮可以改变什么？</h3>
+<p>智能体由模型和执行框架组成。执行框架管理指令、工具调用、工作流和记忆。模型侧更新时固定执行框架，Harness 侧更新时固定模型权重。</p>
+<p><img alt="三类更新各自改变的组件、保持不变的组件及每轮预算" data-art="" role="button" src="assets/pathway-interface.png" tabindex="0"/></p>
+<ul>
+<li><strong>训练数据</strong> · 在固定训练配置下，每轮加入 128 条通过验证且不重复的新样本。</li>
+<li><strong>超参数</strong> · 在同一训练池上最多尝试 6 种训练配置，每次都从本轮起始权重出发。</li>
+<li><strong>Harness</strong> · 每轮最多在改进集上执行 256 次任务，利用反馈调整智能体的行为。</li>
+</ul>
+<h3 id="zh-一次更新如何进入下一轮">一次更新如何进入下一轮？</h3>
+<p><img alt="方法接口、运行控制器与共享服务如何协作" data-art="" role="button" src="assets/recursive-controller.png" tabindex="0"/></p>
+<ol>
+<li><strong>方法接口</strong>　各方法利用改进集（Improvement）和已有经验搜索方案，可以提名一个完整的候选智能体，也可以放弃提名。</li>
+<li><strong>运行控制器</strong>　候选与原智能体执行相同的验证集（Validation）任务。只有修复的失败多于新增的失败时，控制器才采纳候选。打平、未通过验证或没有提名时，均保留原智能体。</li>
+<li><strong>共享服务</strong>　各方法共用训练工具和基准适配器。运行记录把每次决策与对应的模型检查点、执行框架和逐题结果关联起来。</li>
+</ol>
+<p>保留的智能体进入下一轮。<strong>测试集（Test）</strong> 独立评估初始智能体和每轮保留的版本，测试结果不参与搜索或采纳决策。</p>
+<h2 id="zh-支持的方法">支持的方法</h2>
+<p>点击发表信息可阅读对应论文。</p>
+<h3 id="zh-模型侧--训练数据">模型侧 · 训练数据</h3>
+<ul>
+<li><strong>Re-ReST</strong> <a href="https://aclanthology.org/2024.emnlp-main.861/" rel="noopener noreferrer" target="_blank">(EMNLP 2024)</a> · 通过反思修正失败尝试，生成自训练样本。</li>
+<li><strong>ToolGrad</strong> <a href="https://aclanthology.org/2026.findings-acl.950/" rel="noopener noreferrer" target="_blank">(Findings of ACL 2026)</a> · 从目标答案出发，用文本反馈构造工具调用样本。</li>
+</ul>
+<h3 id="zh-模型侧--超参数">模型侧 · 超参数</h3>
+<ul>
+<li><strong>LLAMBO</strong> <a href="https://proceedings.iclr.cc/paper_files/paper/2024/hash/84b8d9fcb4e262fcd429544697e1e720-Abstract-Conference.html" rel="noopener noreferrer" target="_blank">(ICLR 2024)</a> · 用语言模型辅助贝叶斯优化，为候选训练配置排序。</li>
+<li><strong>DynMeanBO</strong> <a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/020e313d40a7c060ed07a10cef287750-Abstract-Conference.html" rel="noopener noreferrer" target="_blank">(ICLR 2026)</a> · 引入专家先验，并随搜索进程逐步减弱其影响。</li>
+</ul>
+<h3 id="zh-harness-侧--智能体行为">Harness 侧 · 智能体行为</h3>
+<ul>
+<li><strong>GEPA</strong> <a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/0e9e708b6f48e14fd0ac29e167413f76-Abstract-Conference.html" rel="noopener noreferrer" target="_blank">(ICLR 2026)</a> · 分析执行轨迹，迭代修改提示词。</li>
+<li><strong>Meta-Harness</strong> <a href="https://arxiv.org/abs/2609.06396" rel="noopener noreferrer" target="_blank">(arXiv 2026)</a> · 基于 MetaRSI 的 Harness-RSI 算子，测试并合并对执行框架的修改。</li>
+<li><strong>ACE</strong> <a href="https://openreview.net/pdf?id=eC4ygDs02R" rel="noopener noreferrer" target="_blank">(ICLR 2026)</a> · 从执行经验中提炼并持续维护行动指南。</li>
+<li><strong>ReasoningBank</strong> <a href="https://openreview.net/pdf?id=jL7fwchScm" rel="noopener noreferrer" target="_blank">(ICLR 2026)</a> · 从成功与失败的经历中提取并检索推理经验。</li>
+</ul>
+<h2 id="zh-实验发现">实验发现</h2>
+<p>八种方法在 BFCL、ALFWorld 和 WebShop 上各使用两个模型、两个随机种子，共 <strong>96 次运行、576 轮决策</strong>。</p>
+<h3 id="zh-六轮后的最终表现">六轮后的最终表现</h3>
+<p><img alt="两个模型在三个基准上的最终 Test 成绩" data-art="" role="button" src="figures/Fig4-final-accuracy.png" tabindex="0"/></p>
+<p>在 Qwen3-4B 上，Re-ReST 在三个基准上均领先。换成 Qwen3.5-35B-A3B 后，GEPA 在 ALFWorld 和 WebShop 上领先。这些收益是在什么时候出现的？</p>
+<h3 id="zh-收益如何逐轮积累">收益如何逐轮积累</h3>
+<p><img alt="合并两个模型后，模型侧与 Harness 侧相对初始状态的逐轮收益" data-art="" role="button" src="figures/Fig5-round-gains.png" tabindex="0"/></p>
+<p>浅线表示单次运行相对初始分数的变化，每条粗线是两个模型共 48 次运行的平均值。模型侧平均收益在第三轮达到 <strong>+5.30</strong> 个百分点，第六轮达到 <strong>+6.02</strong>。Harness 侧分别为 +1.29 和 +1.86。两侧的差距主要来自 Qwen3-4B。</p>
+<h3 id="zh-哪些更新进入了下一轮">哪些更新进入了下一轮？</h3>
+<p><img alt="每次运行的采纳次数与保留原智能体的原因" data-art="" role="button" src="figures/Fig6-update-history.png" tabindex="0"/></p>
+<p>模型侧有 <strong>31/48</strong> 次运行至少采纳了两次更新，Harness 侧只有 <strong>7/48</strong> 次。保留原智能体时，模型侧更常见的原因是候选未通过验证，Harness 侧则是没有提交候选。</p>
+<blockquote>
+<p><strong>核心发现</strong> · 到第三轮，模型侧已达到最终平均收益的 88%，同一次运行中也更常出现多次采纳。LibRSI 分别记录成绩和决策，让研究者能核实分数变化时，智能体是否真的更新了。</p>
+</blockquote>
+<p><a href="#results">完整结果与图表数据</a> · <a href="#results-决策记录">决策数据说明</a></p>
+<h2 id="zh-谁适合使用-librsi">谁适合使用 LibRSI？</h2>
+<ul>
+<li><strong>RSI 研究者</strong>可以在统一的评测规则下，对比模型侧和 Harness 侧的更新效果。</li>
+<li><strong>智能体开发者</strong>可以接入自己的算子，与现有方法做对照实验。</li>
+<li><strong>评测团队</strong>可以查看逐轮记录，区分候选未通过验证和算子未提交候选两种情况。</li>
+</ul>
+<p><strong>和我们一起建设 RSI 社区。</strong> 如果你有新算子、新基准，或发现某次更新通过了验证却在测试中退步，欢迎<a href="https://github.com/RL-MIND/LibRSI/issues">贡献可复现的案例</a>，让更多人能在相同条件下检验和改进方法。</p>
+<h2 id="zh-快速上手">快速上手</h2>
+<p>LibRSI 支持 <strong>Qwen3-4B</strong> 和 <strong>Qwen3.5-35B-A3B</strong> 两种模型，覆盖 <strong>BFCL、ALFWorld 和 WebShop</strong> 三个基准。下面以 BFCL 为例，使用 GEPA 对 Qwen3-4B 的提示词进行六轮优化。</p>
+<h3 id="zh-1-搭建运行环境">1. 搭建运行环境</h3>
+<p>使用 Linux 和支持 BF16 的 CUDA GPU。在仓库根目录创建 Python 3.12 环境，安装 LibRSI、GEPA 和 vLLM。</p>
+<pre><code class="language-bash">python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install -e . -r requirements-gepa.txt "vllm==0.17.1"
+</code></pre>
+<h3 id="zh-2-配置实验">2. 配置实验</h3>
+<p>选择模型、基准、方法和随机种子，自行准备<a href="#guide-external-inputs">模型权重和任务划分</a>。各基准均使用三个 JSONL 文件，任务数量如下。</p>
+<table>
+<thead>
+<tr>
+<th>基准</th>
+<th style="text-align:right">改进集 (<code>improve.jsonl</code>)</th>
+<th style="text-align:right">验证集 (<code>selection.jsonl</code>)</th>
+<th style="text-align:right">测试集 (<code>audit.jsonl</code>)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>BFCL</td>
+<td style="text-align:right">437</td>
+<td style="text-align:right">161</td>
+<td style="text-align:right">161</td>
+</tr>
+<tr>
+<td>ALFWorld</td>
+<td style="text-align:right">500</td>
+<td style="text-align:right">180</td>
+<td style="text-align:right">140</td>
+</tr>
+<tr>
+<td>WebShop</td>
+<td style="text-align:right">723</td>
+<td style="text-align:right">176</td>
+<td style="text-align:right">500</td>
+</tr>
+</tbody>
+</table>
+<p>本例将 <code>MODEL</code> 指向 <a href="https://huggingface.co/Qwen/Qwen3-4B" rel="noopener noreferrer" target="_blank">Qwen3-4B</a> 权重目录，<code>SPLITS</code> 指向 BFCL 任务目录。每次实验使用新的 <code>RUN</code> 目录。</p>
+<pre><code class="language-bash">MODEL=/models/Qwen3-4B
+SPLITS=/data/bfcl/v1
+RUN="$PWD/.runtime/bfcl-gepa-4b-42"
+
+python -m librsi.operator_v1.configure \
+  --model Qwen3-4B --model-dir "$MODEL" \
+  --benchmark bfcl --method gepa --seed 42 \
+  --partitions "$SPLITS" --data-root "$SPLITS" \
+  --env-python "$(command -v python)" --train-python "$(command -v python)" \
+  --run-dir "$RUN" --gpu 0
+
+python q4_harness_runner.py --config "$RUN/config.json" \
+  --output "$RUN/check" --check
+</code></pre>
+<h3 id="zh-3-运行与评估">3. 运行与评估</h3>
+<p>看到 <code>CHECK_OK</code> 后，在另外两个终端分别<a href="#guide-start-the-quickstart-services">启动推理服务和请求代理</a>，再回到当前终端用真实任务验证推理。</p>
+<pre><code class="language-bash">python q4_harness_runner.py --config "$RUN/config.json" \
+  --output "$RUN/smoke" --smoke
+</code></pre>
+<p>确认输出 <code>SMOKE_OK</code>，并取得部署方签发的 <a href="#guide-gpu-execution"><code>$RUN/readiness.json</code></a> 后，启动六轮实验。</p>
+<pre><code class="language-bash">python q4_harness_runner.py --config "$RUN/config.json" --output "$RUN/native"
+python -m librsi.operator_v1.trace "$RUN/config.json" "$RUN/native"
+cat "$RUN/native/STATUS.json"
+</code></pre>
+<p>终端输出 <code>COMPLETE</code> 表示实验完成。在 <code>$RUN/native/</code> 下，<code>round-*/decision.json</code> 记录各轮采纳决策和测试成绩，<code>usage-summary.json</code> 汇总资源用量。</p>
+<h2 id="zh-后续计划">后续计划</h2>
+<ul class="todo">
+<li><input checked="" disabled="" type="checkbox"/><strong>LibRSI v1</strong> · <a href="#results">查看实验结果</a></li>
+<li><input disabled="" type="checkbox"/><strong>技术报告</strong>即将发布</li>
+<li><input disabled="" type="checkbox"/><strong>LibRSI v2</strong> · 研发中</li>
+<li>……</li>
+</ul>
+<h2 id="zh-致谢">致谢</h2>
+<p>感谢<strong>蚂蚁集团数字科技大模型技术创新部</strong>为 LibRSI 项目提供技术指导和实验所需的算力支持。</p>
+<hr/>
+<p><a href="#license">Apache 2.0</a> · <a href="#notices">第三方声明</a></p>
+</article><article id="findings" lang="en" hidden><h1 id="findings-experimental-findings">Experimental findings</h1>
+<p><a href="#en">Overview</a> · <a href="#results">简体中文</a></p>
+<p>Across 96 six-round runs, LibRSI records the final score, the path to that score and the decisions that determined which agent ran next. Each setting uses seeds 42 and 2026.</p>
+<h2 id="findings-final-test-performance">Final Test performance</h2>
+<p><img alt="Final Test scores by method and benchmark" data-art="" role="button" src="figures/Fig4-final-accuracy.png" tabindex="0"/></p>
+<p><a download="Fig4-final-accuracy.pdf" href="figures/Fig4-final-accuracy.pdf">Vector figure (PDF)</a> · <a download="final.csv" href="results/final.csv">Data (CSV)</a></p>
+<p>Each cell averages two final Test scores (%). BFCL measures accuracy on 161 single-turn tasks. ALFWorld and WebShop measure success on 140 and 500 interactive tasks. Bold marks column maxima, including ties.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">Method</th>
+<th style="text-align:right">BFCL · 4B</th>
+<th style="text-align:right">ALFWorld · 4B</th>
+<th style="text-align:right">WebShop · 4B</th>
+<th style="text-align:right">BFCL · 35B</th>
+<th style="text-align:right">ALFWorld · 35B</th>
+<th style="text-align:right">WebShop · 35B</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">Re-ReST</td>
+<td style="text-align:right"><strong>95.65</strong></td>
+<td style="text-align:right"><strong>32.86</strong></td>
+<td style="text-align:right"><strong>34.50</strong></td>
+<td style="text-align:right"><strong>89.13</strong></td>
+<td style="text-align:right">55.00</td>
+<td style="text-align:right">24.40</td>
+</tr>
+<tr>
+<td style="text-align:left">ToolGrad</td>
+<td style="text-align:right">93.17</td>
+<td style="text-align:right">23.93</td>
+<td style="text-align:right">17.80</td>
+<td style="text-align:right">80.75</td>
+<td style="text-align:right">57.50</td>
+<td style="text-align:right">21.70</td>
+</tr>
+<tr>
+<td style="text-align:left">LLAMBO</td>
+<td style="text-align:right">88.82</td>
+<td style="text-align:right">5.00</td>
+<td style="text-align:right">18.10</td>
+<td style="text-align:right"><strong>89.13</strong></td>
+<td style="text-align:right">52.50</td>
+<td style="text-align:right">18.60</td>
+</tr>
+<tr>
+<td style="text-align:left">DynMeanBO</td>
+<td style="text-align:right">93.79</td>
+<td style="text-align:right">18.93</td>
+<td style="text-align:right">28.40</td>
+<td style="text-align:right">80.75</td>
+<td style="text-align:right">53.93</td>
+<td style="text-align:right">20.70</td>
+</tr>
+<tr>
+<td style="text-align:left">GEPA</td>
+<td style="text-align:right">92.86</td>
+<td style="text-align:right">20.36</td>
+<td style="text-align:right">22.40</td>
+<td style="text-align:right">85.71</td>
+<td style="text-align:right"><strong>62.50</strong></td>
+<td style="text-align:right"><strong>31.70</strong></td>
+</tr>
+<tr>
+<td style="text-align:left">Meta-Harness</td>
+<td style="text-align:right">88.51</td>
+<td style="text-align:right">2.86</td>
+<td style="text-align:right">16.40</td>
+<td style="text-align:right"><strong>89.13</strong></td>
+<td style="text-align:right">52.86</td>
+<td style="text-align:right">26.00</td>
+</tr>
+<tr>
+<td style="text-align:left">ACE</td>
+<td style="text-align:right">86.34</td>
+<td style="text-align:right">1.79</td>
+<td style="text-align:right">14.80</td>
+<td style="text-align:right">72.98</td>
+<td style="text-align:right">56.43</td>
+<td style="text-align:right">23.50</td>
+</tr>
+<tr>
+<td style="text-align:left">ReasoningBank</td>
+<td style="text-align:right">86.65</td>
+<td style="text-align:right">1.79</td>
+<td style="text-align:right">16.60</td>
+<td style="text-align:right">80.12</td>
+<td style="text-align:right">42.86</td>
+<td style="text-align:right">29.60</td>
+</tr>
+</tbody>
+</table>
+<p>Re-ReST led all three Qwen3-4B comparisons. On Qwen3.5-35B-A3B, GEPA led on the two interactive benchmarks. These are descriptive means from two seeds. Small differences on 35B deserve caution because repeated evaluations of an unchanged agent can give different scores.</p>
+<h2 id="findings-test-gains-across-rsi-rounds">Test gains across RSI rounds</h2>
+<p><img alt="Model-side and harness-side gains relative to round 0" data-art="" role="button" src="figures/Fig5-round-gains.png" tabindex="0"/></p>
+<p><a download="Fig5-round-gains.pdf" href="figures/Fig5-round-gains.pdf">Vector figure (PDF)</a> · <a download="trajectory.csv" href="results/trajectory.csv">Data (CSV)</a></p>
+<p>Each panel combines both driving models. For each run, subtract its own round-0 score from each subsequent Test score. Then average the differences across four methods, two models, three benchmarks and two seeds. The thin lines show individual runs. Each thick line includes all 48 runs, even when the controller kept the parent.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">Mean gain (percentage points)</th>
+<th style="text-align:right">R0</th>
+<th style="text-align:right">R1</th>
+<th style="text-align:right">R2</th>
+<th style="text-align:right">R3</th>
+<th style="text-align:right">R4</th>
+<th style="text-align:right">R5</th>
+<th style="text-align:right">R6</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">Model-side</td>
+<td style="text-align:right">0.00</td>
+<td style="text-align:right">+2.75</td>
+<td style="text-align:right">+4.13</td>
+<td style="text-align:right">+5.30</td>
+<td style="text-align:right">+5.90</td>
+<td style="text-align:right">+5.84</td>
+<td style="text-align:right">+6.02</td>
+</tr>
+<tr>
+<td style="text-align:left">Harness-side</td>
+<td style="text-align:right">0.00</td>
+<td style="text-align:right">+0.57</td>
+<td style="text-align:right">+1.22</td>
+<td style="text-align:right">+1.29</td>
+<td style="text-align:right">+2.08</td>
+<td style="text-align:right">+1.77</td>
+<td style="text-align:right">+1.86</td>
+</tr>
+</tbody>
+</table>
+<p>Model-side gains reached <strong>+5.30</strong> in round 3 and <strong>+6.02</strong> in round 6. The ratio of the two unrounded means is <strong>88.1%</strong>. The remaining three rounds added 0.72 points on average, with a slight dip in round 5. Harness-side gains peaked in round 4 and ended at +1.86. The pooled difference was driven primarily by Qwen3-4B.</p>
+<h2 id="findings-update-decisions">Update decisions</h2>
+<p><img alt="Number of accepted updates and reasons for keeping the parent" data-art="" role="button" src="figures/Fig6-update-history.png" tabindex="0"/></p>
+<p><a download="Fig6-update-history.pdf" href="figures/Fig6-update-history.pdf">Vector figure (PDF)</a> · <a download="decisions.csv" href="results/decisions.csv">Data (CSV)</a></p>
+<p>Panel (a) counts <strong>runs</strong>. Each method contributes 12 runs. Panels (b) and (c) count <strong>rounds</strong> in which the parent stayed in place and the reason was known.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">Method</th>
+<th style="text-align:right">Multiple (≥2)</th>
+<th style="text-align:right">One</th>
+<th style="text-align:right">None</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">Re-ReST</td>
+<td style="text-align:right">11</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr>
+<td style="text-align:left">ToolGrad</td>
+<td style="text-align:right">6</td>
+<td style="text-align:right">5</td>
+<td style="text-align:right">1</td>
+</tr>
+<tr>
+<td style="text-align:left">LLAMBO</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">7</td>
+</tr>
+<tr>
+<td style="text-align:left">DynMeanBO</td>
+<td style="text-align:right">11</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr>
+<td style="text-align:left">GEPA</td>
+<td style="text-align:right">5</td>
+<td style="text-align:right">7</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr>
+<td style="text-align:left">Meta-Harness</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">4</td>
+<td style="text-align:right">8</td>
+</tr>
+<tr>
+<td style="text-align:left">ACE</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">9</td>
+</tr>
+<tr>
+<td style="text-align:left">ReasoningBank</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">5</td>
+<td style="text-align:right">6</td>
+</tr>
+</tbody>
+</table>
+<p>At least two updates were accepted in <strong>31/48</strong> model-side runs and <strong>7/48</strong> harness-side runs. Of 171 classified model-side rounds that kept the parent, 114 ended with a rejected nomination. On the harness side, 166 of 251 rounds ended without a nomination. These are distinct points in the update process.</p>
+<h3 id="findings-decision-records">Decision records</h3>
+<p>The update chart shows the counts available at the time of plotting. Two model-side rounds had no recorded reason for retaining the parent. We recovered the decision for ToolGrad on BFCL (35B, seed 42, round 6). Its candidate was rejected. This brings the classified model-side count to <strong>172</strong> (115 rejected, 57 without nomination). The reason for Re-ReST on ALFWorld (35B, seed 2026, round 6) remains unknown. The CSV includes both counts. This changes neither the accepted updates nor any score.</p>
+<h2 id="findings-interpretation">Interpretation</h2>
+<p>A final score can hide the difference between a single early gain and repeated changes. In this comparison, most of the model-side mean gain appeared by round 3, and repeated adoption was more common on that side. The records show when the agent changed. They do not establish that more adoptions caused larger gains.</p>
+<p>Check the tables and render the PDFs with the commands below. The CSVs contain aggregate measurements. The individual score trajectories are preserved in the vector PDF. Raw run logs are excluded.</p>
+<pre><code class="language-bash">python3 tools/figures.py --check
+# Optional PNG export from the bundled PDFs
+python3 -m pip install pypdfium2 Pillow
+python3 tools/figures.py --render .runtime/figures
+</code></pre>
+</article><article id="results" lang="zh-CN" hidden><h1 id="results-实验发现">实验发现</h1>
+<p><a href="#zh">中文首页</a> · <a href="#findings">English</a></p>
+<p>LibRSI 在同一组 96 次运行中分别记录最终表现、逐轮收益和采纳决策。每次运行六轮，每种设置使用随机种子 42 和 2026。</p>
+<h2 id="results-六轮后的最终表现">六轮后的最终表现</h2>
+<p><img alt="各方法的最终测试成绩" data-art="" role="button" src="figures/Fig4-final-accuracy.png" tabindex="0"/></p>
+<p><a download="Fig4-final-accuracy.pdf" href="figures/Fig4-final-accuracy.pdf">矢量图 (PDF)</a> · <a download="final.csv" href="results/final.csv">数据 (CSV)</a></p>
+<p>每格为两个种子第六轮 Test 分数的平均值（%）。BFCL 统计 161 个单轮任务的准确率，ALFWorld 和 WebShop 分别统计 140 和 500 个交互任务的成功率。粗体表示该列最高分，包含并列。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">方法</th>
+<th style="text-align:right">BFCL · 4B</th>
+<th style="text-align:right">ALFWorld · 4B</th>
+<th style="text-align:right">WebShop · 4B</th>
+<th style="text-align:right">BFCL · 35B</th>
+<th style="text-align:right">ALFWorld · 35B</th>
+<th style="text-align:right">WebShop · 35B</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">Re-ReST</td>
+<td style="text-align:right"><strong>95.65</strong></td>
+<td style="text-align:right"><strong>32.86</strong></td>
+<td style="text-align:right"><strong>34.50</strong></td>
+<td style="text-align:right"><strong>89.13</strong></td>
+<td style="text-align:right">55.00</td>
+<td style="text-align:right">24.40</td>
+</tr>
+<tr>
+<td style="text-align:left">ToolGrad</td>
+<td style="text-align:right">93.17</td>
+<td style="text-align:right">23.93</td>
+<td style="text-align:right">17.80</td>
+<td style="text-align:right">80.75</td>
+<td style="text-align:right">57.50</td>
+<td style="text-align:right">21.70</td>
+</tr>
+<tr>
+<td style="text-align:left">LLAMBO</td>
+<td style="text-align:right">88.82</td>
+<td style="text-align:right">5.00</td>
+<td style="text-align:right">18.10</td>
+<td style="text-align:right"><strong>89.13</strong></td>
+<td style="text-align:right">52.50</td>
+<td style="text-align:right">18.60</td>
+</tr>
+<tr>
+<td style="text-align:left">DynMeanBO</td>
+<td style="text-align:right">93.79</td>
+<td style="text-align:right">18.93</td>
+<td style="text-align:right">28.40</td>
+<td style="text-align:right">80.75</td>
+<td style="text-align:right">53.93</td>
+<td style="text-align:right">20.70</td>
+</tr>
+<tr>
+<td style="text-align:left">GEPA</td>
+<td style="text-align:right">92.86</td>
+<td style="text-align:right">20.36</td>
+<td style="text-align:right">22.40</td>
+<td style="text-align:right">85.71</td>
+<td style="text-align:right"><strong>62.50</strong></td>
+<td style="text-align:right"><strong>31.70</strong></td>
+</tr>
+<tr>
+<td style="text-align:left">Meta-Harness</td>
+<td style="text-align:right">88.51</td>
+<td style="text-align:right">2.86</td>
+<td style="text-align:right">16.40</td>
+<td style="text-align:right"><strong>89.13</strong></td>
+<td style="text-align:right">52.86</td>
+<td style="text-align:right">26.00</td>
+</tr>
+<tr>
+<td style="text-align:left">ACE</td>
+<td style="text-align:right">86.34</td>
+<td style="text-align:right">1.79</td>
+<td style="text-align:right">14.80</td>
+<td style="text-align:right">72.98</td>
+<td style="text-align:right">56.43</td>
+<td style="text-align:right">23.50</td>
+</tr>
+<tr>
+<td style="text-align:left">ReasoningBank</td>
+<td style="text-align:right">86.65</td>
+<td style="text-align:right">1.79</td>
+<td style="text-align:right">16.60</td>
+<td style="text-align:right">80.12</td>
+<td style="text-align:right">42.86</td>
+<td style="text-align:right">29.60</td>
+</tr>
+</tbody>
+</table>
+<p>Re-ReST 在 Qwen3-4B 的三个基准上均领先。GEPA 在 Qwen3.5-35B-A3B 的两个交互基准上领先。每项均值来自两个种子。35B 在沿用同一智能体时也可能出现评测波动，不宜据微小分差判断优劣。</p>
+<h2 id="results-递归过程中的收益积累">递归过程中的收益积累</h2>
+<p><img alt="两类方法相对初始状态的逐轮收益" data-art="" role="button" src="figures/Fig5-round-gains.png" tabindex="0"/></p>
+<p><a download="Fig5-round-gains.pdf" href="figures/Fig5-round-gains.pdf">矢量图 (PDF)</a> · <a download="trajectory.csv" href="results/trajectory.csv">数据 (CSV)</a></p>
+<p>将两个模型的轨迹按更新对象合并。先计算每次运行各轮相对自身第 0 轮的 Test 分数变化，再对四种方法、两个模型、三个基准和两个种子等权平均。浅线为单次运行，粗线覆盖每侧全部 48 次运行，包含保留原智能体的轮次。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">平均收益（百分点）</th>
+<th style="text-align:right">R0</th>
+<th style="text-align:right">R1</th>
+<th style="text-align:right">R2</th>
+<th style="text-align:right">R3</th>
+<th style="text-align:right">R4</th>
+<th style="text-align:right">R5</th>
+<th style="text-align:right">R6</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">Model-side</td>
+<td style="text-align:right">0.00</td>
+<td style="text-align:right">+2.75</td>
+<td style="text-align:right">+4.13</td>
+<td style="text-align:right">+5.30</td>
+<td style="text-align:right">+5.90</td>
+<td style="text-align:right">+5.84</td>
+<td style="text-align:right">+6.02</td>
+</tr>
+<tr>
+<td style="text-align:left">Harness-side</td>
+<td style="text-align:right">0.00</td>
+<td style="text-align:right">+0.57</td>
+<td style="text-align:right">+1.22</td>
+<td style="text-align:right">+1.29</td>
+<td style="text-align:right">+2.08</td>
+<td style="text-align:right">+1.77</td>
+<td style="text-align:right">+1.86</td>
+</tr>
+</tbody>
+</table>
+<p>模型侧在第三轮达到 <strong>+5.30</strong>，第六轮为 <strong>+6.02</strong>。用未取整均值计算，第三轮已达到第六轮平均收益的 <strong>88.1%</strong>。后三轮净增约 0.72 个百分点，第五轮略有回落。Harness 侧平均收益在第四轮达到峰值，第六轮为 +1.86。两个模型合并后的差距主要来自 Qwen3-4B。</p>
+<h2 id="results-更新的采纳与继承">更新的采纳与继承</h2>
+<p><img alt="采纳次数分布及保留原智能体的原因" data-art="" role="button" src="figures/Fig6-update-history.png" tabindex="0"/></p>
+<p><a download="Fig6-update-history.pdf" href="figures/Fig6-update-history.pdf">矢量图 (PDF)</a> · <a download="decisions.csv" href="results/decisions.csv">数据 (CSV)</a></p>
+<p>左图 按<strong>运行次数</strong>统计，每种方法 12 次运行。其余两幅子图 按<strong>轮次</strong>统计，只包含保留原智能体且原因明确的轮次。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">方法</th>
+<th style="text-align:right">多次采纳（≥2）</th>
+<th style="text-align:right">采纳一次</th>
+<th style="text-align:right">从未采纳</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">Re-ReST</td>
+<td style="text-align:right">11</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr>
+<td style="text-align:left">ToolGrad</td>
+<td style="text-align:right">6</td>
+<td style="text-align:right">5</td>
+<td style="text-align:right">1</td>
+</tr>
+<tr>
+<td style="text-align:left">LLAMBO</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">7</td>
+</tr>
+<tr>
+<td style="text-align:left">DynMeanBO</td>
+<td style="text-align:right">11</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr>
+<td style="text-align:left">GEPA</td>
+<td style="text-align:right">5</td>
+<td style="text-align:right">7</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr>
+<td style="text-align:left">Meta-Harness</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">4</td>
+<td style="text-align:right">8</td>
+</tr>
+<tr>
+<td style="text-align:left">ACE</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">9</td>
+</tr>
+<tr>
+<td style="text-align:left">ReasoningBank</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">5</td>
+<td style="text-align:right">6</td>
+</tr>
+</tbody>
+</table>
+<p>模型侧有 <strong>31/48</strong> 次运行至少采纳两次更新，Harness 侧为 <strong>7/48</strong>。在图中已归类的未采纳轮次里，模型侧有 114/171 轮在提交候选后未通过验证，Harness 侧有 166/251 轮没有提交候选。两类方法停留在更新流程的不同阶段。</p>
+<h3 id="results-决策记录">决策记录</h3>
+<p>更新决策图保留制图时的统计口径。当时模型侧有两轮只能确认保留原智能体。复核原始记录后，确认 BFCL 上 ToolGrad（35B，种子 42，第六轮）的候选被拒绝。模型侧可归类轮次因此增至 <strong>172</strong>，其中 115 轮被拒绝，57 轮没有提名。ALFWorld 上 Re-ReST（35B，种子 2026，第六轮）的具体原因仍不明确。CSV 同时保留两种口径，采纳次数和所有分数不变。</p>
+<h2 id="results-如何理解这三张图">如何理解这三张图</h2>
+<p>相同的终分可以来自早期一次提升，也可以来自多轮更新。在这组实验里，模型侧的大部分平均收益出现在前三轮，而且更常出现多次采纳。决策记录可以确认更新发生的时间，仅凭两者同时出现，还无法断定多次采纳导致了更高收益。</p>
+<p>下列命令可校验汇总数据并从矢量图导出 PNG。CSV 只含汇总数据，各次运行的收益轨迹保留在矢量 PDF 中，仓库不含原始运行日志。</p>
+<pre><code class="language-bash">python3 tools/figures.py --check
+# Optional PNG export from the bundled PDFs
+python3 -m pip install pypdfium2 Pillow
+python3 tools/figures.py --render .runtime/figures
+</code></pre>
+</article><article id="guide" lang="en" hidden><h1 id="guide-native-runner-guide">Native runner guide</h1>
+<p>Use Linux and the extracted source root. Run the offline checks first.
+The <code>q4_</code> prefix is historical. Both native runners bind the selected driving
+model and validate its identity. Use one process per run and a private local
+filesystem for SQLite ledgers. Never share a writable output directory.</p>
+<h2 id="guide-external-inputs">External inputs</h2>
+<ul>
+<li>Supply the unmodified BF16 model directory, including tokenizer and
+<code>model.safetensors.index.json</code>. Record the exact revision and verify the
+shards separately. The index hash alone cannot authenticate the weights.</li>
+<li>Prepare authorized tasks with the benchmark tools. See <code>prepare.py</code> and
+<code>plan/bfcl-only/datasets.json</code> for BFCL source paths. For ALFWorld and
+WebShop, inspect <code>python -m librsi alfworld prepare --help</code> and
+<code>python -m librsi webshop prepare --help</code>. Install the corresponding
+environment, game files, catalog and search index separately. Legacy
+partition generators can produce different sizes. Never pad a split.</li>
+<li>Pass a directory with <code>improve.jsonl</code>, <code>selection.jsonl</code> and <code>audit.jsonl</code>
+in the native adapter schema. These names mean Improvement, Validation and
+Test. Preserve the official task content, domain, category, task_id, split_role
+and audited 64-character split_group. Keep IDs and source groups disjoint.
+Exact historical memberships are external artifacts. Counts alone do not
+reproduce a split.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Benchmark</th>
+<th style="text-align:right">Improvement</th>
+<th style="text-align:right">Validation</th>
+<th style="text-align:right">Test</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>BFCL</td>
+<td style="text-align:right">437</td>
+<td style="text-align:right">161</td>
+<td style="text-align:right">161</td>
+</tr>
+<tr>
+<td>ALFWorld</td>
+<td style="text-align:right">500</td>
+<td style="text-align:right">180</td>
+<td style="text-align:right">140</td>
+</tr>
+<tr>
+<td>WebShop</td>
+<td style="text-align:right">723</td>
+<td style="text-align:right">176</td>
+<td style="text-align:right">500</td>
+</tr>
+</tbody>
+</table>
+<h2 id="guide-create-and-check-a-configuration">Create and check a configuration</h2>
+<p>The example assumes Bash and paths supplied by the operator. Use a new
+<code>RUN</code> for each model, method, benchmark and seed. Use seed 42 or 2026.
+The helper only reads the model index and partitions. <code>--check</code> builds
+the actual operator and service bindings without sending model requests.</p>
+<pre><code class="language-bash">RUN="$PWD/.runtime/alfworld-gepa-4b-42"
+python -m librsi.operator_v1.configure \
+  --benchmark alfworld --method gepa --seed 42 --model Qwen3-4B \
+  --model-dir "$MODEL" --partitions "$SPLITS" --data-root "$ENV_DATA" \
+  --env-python "$ENV_PYTHON" --train-python "$TRAIN_PYTHON" \
+  --run-dir "$RUN" --gpu 0 --proxy-port 8001 --upstream-port 8000
+python q4_harness_runner.py --config "$RUN/config.json" --output "$RUN/check" --check
+</code></pre>
+<p>Use <code>q4_learning_runner.py</code> for Data and HP. The native runner names are
+<code>rerest</code>, <code>toolgrad</code>, <code>llambo</code>, <code>dynmeanbo</code>, <code>gepa</code>, <code>metaharness</code>, <code>ace</code>,
+and <code>reasoningbank</code>. Inspect <code>librsi/operator_v1/presets.json</code> for defaults.
+The presets implement the public controls and are not exports of every
+historical per-machine tuning parameter.</p>
+<p>For HP prepare a shared pool once with seed 42 and a working local inference
+service. Use <code>python q4_public_pool.py --config "$RUN/config.json" --output "$RUN/pool"</code>
+and pass the same <code>--pool "$RUN/pool/pool.jsonl"</code> to a fresh configuration
+for each matching model/benchmark run. Check READY.json and archive the pool
+hash. The 64/64/178 gradient examples exclude internal loss-validation records.
+The common behavioral panel has 32 Improvement tasks. Never regenerate a
+pool independently for each optimizer.</p>
+<h2 id="guide-gpu-execution">GPU execution</h2>
+<p>The Python requirements cover host tooling. Provision compatible CUDA,
+PyTorch, Transformers, PEFT and the supported tokenizer for training.
+The serving profile targets vLLM 0.17.1. Check the environment guards in
+<code>decico_rsi/modeling/</code>. The 35B service uses <code>modeling/vllm_entry.py</code>
+under that tree and its GDN integration. The 4B entry is <code>q4_vllm_entry.py</code>.
+Configure a private loopback server with the exact served model name,
+131072 context, dynamic adapter loading and sleep/wake support. Model-side
+training requires exclusive GPU access and must release serving memory first.
+For evaluation use temperature zero, 50 steps on interactive tasks, 256
+tokens per action and up to 8192 for proposals. Never expose administrative
+adapter endpoints to a public network. The optional ToolGrad simulator
+address defaults to loopback and requires a separately configured service.</p>
+<p>Start the request recorder in a separate terminal with the same RUN variable.
+It records raw prompts and responses, so keep the ledger private.</p>
+<pre><code class="language-bash">python request_proxy.py --listen 8001 --upstream 8000 --output "$RUN/ledger"
+</code></pre>
+<p>Both BFCL runners use <code>api_base</code> from the generated configuration. Set
+<code>--proxy-port</code> to the recorder's listening port. The example above uses
+8001. The recorder forwards to the inference service on port 8000.
+A smoke run with no recorded requests fails. Use a fresh smoke directory
+and a separate ledger for each run. Check that the receipts contain the
+expected model, phase, completion status and token usage.</p>
+<p>Use the selected runner with <code>--smoke</code> and output <code>"$RUN/smoke"</code> to verify
+native evaluation and cached replay. Formal runs require the existing
+deployment readiness receipt at <code>$RUN/readiness.json</code>. Its source_sha256
+must match the configuration. Validate partitions, code, weights, interfaces,
+paired audit, receipt replay and cost recording. For learning also verify
+real LoRA training. The exact boolean fields are listed in each runner's
+<code>required</code> tuple. The deploying lab issues launch_authorized after checking
+the evidence. No pre-approved receipt is shipped. Do not bypass checks with
+Python optimization flags or fabricate receipts.</p>
+<pre><code class="language-bash">python q4_harness_runner.py --config "$RUN/config.json" --output "$RUN/native"
+python -m librsi.operator_v1.trace "$RUN/config.json" "$RUN/native"
+</code></pre>
+<p>Resume using the identical configuration, code, artifacts and native output
+directory. Reconcile uncertain training starts manually. Never infer a
+decision from score changes. Native directory round-000 is the first update.
+Initial Test is in audit-initial. Decisions, per-task outcomes, native training
+receipts and timing remain separate. The optional cost summary reports known
+token counts and flags incomplete receipts. Summed request time is not wall
+time. Attempt durations exclude previous interrupted attempts.</p>
+<h2 id="guide-start-the-quickstart-services">Start the Quickstart services</h2>
+<p>For the Qwen3-4B example, keep the original Quickstart shell open for the runner. Open two more Bash terminals at the repository root and leave both services running. If you changed the model or run path, use the same values here.</p>
+<p><strong>Inference server</strong> · The <a href="https://huggingface.co/Qwen/Qwen3-4B#processing-long-texts" rel="noopener noreferrer" target="_blank">Qwen3-4B model card</a> describes the YaRN settings for the 131,072-token context. See the <a href="https://docs.vllm.ai/en/v0.17.1/cli/serve/" rel="noopener noreferrer" target="_blank">vLLM 0.17.1 options</a> for serving details.</p>
+<pre><code class="language-bash">source .venv/bin/activate
+MODEL=/models/Qwen3-4B
+export DECICO_RSI_BASE_MODEL="$MODEL"
+export CUDA_VISIBLE_DEVICES=0
+export VLLM_ALLOW_RUNTIME_LORA_UPDATING=True
+python q4_vllm_entry.py --model "$MODEL" --served-model-name Qwen3-4B \
+  --host 127.0.0.1 --port 8000 --dtype bfloat16 \
+  --max-model-len 131072 --max-num-seqs 8 \
+  --hf-overrides '{"rope_parameters":{"rope_type":"yarn","factor":4.0,"original_max_position_embeddings":32768,"rope_theta":1000000.0}}' \
+  --enable-auto-tool-choice --tool-call-parser hermes \
+  --enable-lora --enable-sleep-mode
+</code></pre>
+<p><strong>Request proxy</strong> · Keep the ledger private. It contains prompts and model responses.</p>
+<pre><code class="language-bash">source .venv/bin/activate
+RUN="$PWD/.runtime/bfcl-gepa-4b-42"
+python request_proxy.py --listen 8001 --upstream 8000 --output "$RUN/ledger"
+</code></pre>
+<p>In the original shell, run <code>curl -fsS http://127.0.0.1:8000/v1/models</code>. Confirm that the service lists <code>Qwen3-4B</code> with a context of <code>131072</code>, then return to <a href="#en-quickstart">Quickstart</a>. The smoke test runs one Improvement task per category. Verify that <code>calls_after_cache_replay</code> in <code>$RUN/smoke/SMOKE.json</code> is zero and inspect the request receipts under <code>$RUN/ledger/requests/</code>.</p>
+</article><article id="license" lang="en" hidden><h1 id="license-license">License</h1><pre style="white-space:pre-wrap">                                 Apache License
+                           Version 2.0, January 2004
+                        http://www.apache.org/licenses/
+
+   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
+
+   1. Definitions.
+
+      "License" shall mean the terms and conditions for use, reproduction,
+      and distribution as defined by Sections 1 through 9 of this document.
+
+      "Licensor" shall mean the copyright owner or entity authorized by
+      the copyright owner that is granting the License.
+
+      "Legal Entity" shall mean the union of the acting entity and all
+      other entities that control, are controlled by, or are under common
+      control with that entity. For the purposes of this definition,
+      "control" means (i) the power, direct or indirect, to cause the
+      direction or management of such entity, whether by contract or
+      otherwise, or (ii) ownership of fifty percent (50%) or more of the
+      outstanding shares, or (iii) beneficial ownership of such entity.
+
+      "You" (or "Your") shall mean an individual or Legal Entity
+      exercising permissions granted by this License.
+
+      "Source" form shall mean the preferred form for making modifications,
+      including but not limited to software source code, documentation
+      source, and configuration files.
+
+      "Object" form shall mean any form resulting from mechanical
+      transformation or translation of a Source form, including but
+      not limited to compiled object code, generated documentation,
+      and conversions to other media types.
+
+      "Work" shall mean the work of authorship, whether in Source or
+      Object form, made available under the License, as indicated by a
+      copyright notice that is included in or attached to the work
+      (an example is provided in the Appendix below).
+
+      "Derivative Works" shall mean any work, whether in Source or Object
+      form, that is based on (or derived from) the Work and for which the
+      editorial revisions, annotations, elaborations, or other modifications
+      represent, as a whole, an original work of authorship. For the purposes
+      of this License, Derivative Works shall not include works that remain
+      separable from, or merely link (or bind by name) to the interfaces of,
+      the Work and Derivative Works thereof.
+
+      "Contribution" shall mean any work of authorship, including
+      the original version of the Work and any modifications or additions
+      to that Work or Derivative Works thereof, that is intentionally
+      submitted to Licensor for inclusion in the Work by the copyright owner
+      or by an individual or Legal Entity authorized to submit on behalf of
+      the copyright owner. For the purposes of this definition, "submitted"
+      means any form of electronic, verbal, or written communication sent
+      to the Licensor or its representatives, including but not limited to
+      communication on electronic mailing lists, source code control systems,
+      and issue tracking systems that are managed by, or on behalf of, the
+      Licensor for the purpose of discussing and improving the Work, but
+      excluding communication that is conspicuously marked or otherwise
+      designated in writing by the copyright owner as "Not a Contribution."
+
+      "Contributor" shall mean Licensor and any individual or Legal Entity
+      on behalf of whom a Contribution has been received by Licensor and
+      subsequently incorporated within the Work.
+
+   2. Grant of Copyright License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      copyright license to reproduce, prepare Derivative Works of,
+      publicly display, publicly perform, sublicense, and distribute the
+      Work and such Derivative Works in Source or Object form.
+
+   3. Grant of Patent License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      (except as stated in this section) patent license to make, have made,
+      use, offer to sell, sell, import, and otherwise transfer the Work,
+      where such license applies only to those patent claims licensable
+      by such Contributor that are necessarily infringed by their
+      Contribution(s) alone or by combination of their Contribution(s)
+      with the Work to which such Contribution(s) was submitted. If You
+      institute patent litigation against any entity (including a
+      cross-claim or counterclaim in a lawsuit) alleging that the Work
+      or a Contribution incorporated within the Work constitutes direct
+      or contributory patent infringement, then any patent licenses
+      granted to You under this License for that Work shall terminate
+      as of the date such litigation is filed.
+
+   4. Redistribution. You may reproduce and distribute copies of the
+      Work or Derivative Works thereof in any medium, with or without
+      modifications, and in Source or Object form, provided that You
+      meet the following conditions:
+
+      (a) You must give any other recipients of the Work or
+          Derivative Works a copy of this License; and
+
+      (b) You must cause any modified files to carry prominent notices
+          stating that You changed the files; and
+
+      (c) You must retain, in the Source form of any Derivative Works
+          that You distribute, all copyright, patent, trademark, and
+          attribution notices from the Source form of the Work,
+          excluding those notices that do not pertain to any part of
+          the Derivative Works; and
+
+      (d) If the Work includes a "NOTICE" text file as part of its
+          distribution, then any Derivative Works that You distribute must
+          include a readable copy of the attribution notices contained
+          within such NOTICE file, excluding those notices that do not
+          pertain to any part of the Derivative Works, in at least one
+          of the following places: within a NOTICE text file distributed
+          as part of the Derivative Works; within the Source form or
+          documentation, if provided along with the Derivative Works; or,
+          within a display generated by the Derivative Works, if and
+          wherever such third-party notices normally appear. The contents
+          of the NOTICE file are for informational purposes only and
+          do not modify the License. You may add Your own attribution
+          notices within Derivative Works that You distribute, alongside
+          or as an addendum to the NOTICE text from the Work, provided
+          that such additional attribution notices cannot be construed
+          as modifying the License.
+
+      You may add Your own copyright statement to Your modifications and
+      may provide additional or different license terms and conditions
+      for use, reproduction, or distribution of Your modifications, or
+      for any such Derivative Works as a whole, provided Your use,
+      reproduction, and distribution of the Work otherwise complies with
+      the conditions stated in this License.
+
+   5. Submission of Contributions. Unless You explicitly state otherwise,
+      any Contribution intentionally submitted for inclusion in the Work
+      by You to the Licensor shall be under the terms and conditions of
+      this License, without any additional terms or conditions.
+      Notwithstanding the above, nothing herein shall supersede or modify
+      the terms of any separate license agreement you may have executed
+      with Licensor regarding such Contributions.
+
+   6. Trademarks. This License does not grant permission to use the trade
+      names, trademarks, service marks, or product names of the Licensor,
+      except as required for reasonable and customary use in describing the
+      origin of the Work and reproducing the content of the NOTICE file.
+
+   7. Disclaimer of Warranty. Unless required by applicable law or
+      agreed to in writing, Licensor provides the Work (and each
+      Contributor provides its Contributions) on an "AS IS" BASIS,
+      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
+      implied, including, without limitation, any warranties or conditions
+      of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A
+      PARTICULAR PURPOSE. You are solely responsible for determining the
+      appropriateness of using or redistributing the Work and assume any
+      risks associated with Your exercise of permissions under this License.
+
+   8. Limitation of Liability. In no event and under no legal theory,
+      whether in tort (including negligence), contract, or otherwise,
+      unless required by applicable law (such as deliberate and grossly
+      negligent acts) or agreed to in writing, shall any Contributor be
+      liable to You for damages, including any direct, indirect, special,
+      incidental, or consequential damages of any character arising as a
+      result of this License or out of the use or inability to use the
+      Work (including but not limited to damages for loss of goodwill,
+      work stoppage, computer failure or malfunction, or any and all
+      other commercial damages or losses), even if such Contributor
+      has been advised of the possibility of such damages.
+
+   9. Accepting Warranty or Additional Liability. While redistributing
+      the Work or Derivative Works thereof, You may choose to offer,
+      and charge a fee for, acceptance of support, warranty, indemnity,
+      or other liability obligations and/or rights consistent with this
+      License. However, in accepting such obligations, You may act only
+      on Your own behalf and on Your sole responsibility, not on behalf
+      of any other Contributor, and only if You agree to indemnify,
+      defend, and hold each Contributor harmless for any liability
+      incurred by, or claims asserted against, such Contributor by reason
+      of your accepting any such warranty or additional liability.
+
+   END OF TERMS AND CONDITIONS
+
+   APPENDIX: How to apply the Apache License to your work.
+
+      To apply the Apache License to your work, attach the following
+      boilerplate notice, with the fields enclosed by brackets "[]"
+      replaced with your own identifying information. (Don't include
+      the brackets!)  The text should be enclosed in the appropriate
+      comment syntax for the file format. We also recommend that a
+      file or class name and description of purpose be included on the
+      same "printed page" as the copyright notice for easier
+      identification within third-party archives.
+
+   Copyright [yyyy] [name of copyright owner]
+
+   Licensed under the Apache License, Version 2.0 (the "License");
+   you may not use this file except in compliance with the License.
+   You may obtain a copy of the License at
+
+       http://www.apache.org/licenses/LICENSE-2.0
+
+   Unless required by applicable law or agreed to in writing, software
+   distributed under the License is distributed on an "AS IS" BASIS,
+   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   See the License for the specific language governing permissions and
+   limitations under the License.
+</pre></article><article id="notices" lang="en" hidden><h1 id="notices-notice">Notice</h1><pre style="white-space:pre-wrap">LibRSI
+This distribution preserves the Apache License 2.0 text and the attribution
+from the earlier DeciCo-RSI source tree. Third-party material retains its
+own license. No rights to external datasets or model weights are conveyed.
+
+DeciCo-RSI v0.1
+Project code is distributed under Apache License 2.0. Third-party files retain
+their original notices and licenses. No ownership of upstream code is claimed.
+
+BFCL Python AST checker and the multi-turn backend helpers are derived from
+ShishirPatil/gorilla, revision 6ea57973c7a6097fd7c5915698c54c17c5b1b6c8.
+See decico_rsi/third_party/bfcl_{ast,multi}/LICENSE and UPSTREAM.json.
+Multi-turn utilities are included for compatibility. LibRSI v1 uses
+single-turn BFCL. No benchmark question or answer sets are distributed.
+ACE prompts: see librsi/third_party/ace/LICENSE.txt and SOURCE.txt.
+ReasoningBank prompts: Copyright 2026 Google LLC, Apache License 2.0.
+See librsi/third_party/reasoningbank for the original headers.
+
+Changes for this source distribution include portable v1 profiles,
+paired evaluation checks, nomination and artifact tracing, the scheduling
+interface, offline tests, packaging and documentation.
+
+Institutional logos
+The Nanjing University and Ant Group logos in docs/assets/ are from the
+title page of the LibRSI technical report. Each belongs to its respective
+organization. They are not distributed under the project's code license.
+</pre></article></main>
+<footer>LibRSI v1 · <a href="#license">Apache 2.0</a> · <a href="#notices">Notices</a></footer>
+<dialog><button>Close ×</button><img alt=""></dialog>
+<script>
+const chapters = [...document.querySelectorAll('article')];
+const zoom=document.querySelector('dialog'), photo=zoom.querySelector('img');
+zoom.querySelector('button').onclick=()=>zoom.close();
+zoom.onclick=e=>{if(e.target===zoom)zoom.close()};
+for(const image of document.querySelectorAll('img[role=button]')){
+  image.onclick=()=>{photo.src=image.src;photo.alt=image.alt;zoom.showModal()};
+  image.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();image.click()}};
+}
+function render(){
+  let id='';
+  try{id=decodeURIComponent(location.hash.slice(1))}catch{}
+  const target=document.getElementById(id)?.closest('article')?document.getElementById(id):chapters[0];
+  const current=target.closest('article');
+  if(zoom.open)zoom.close();
+  chapters.forEach(c=>c.hidden=c!==current);
+  const zh=current.lang==='zh-CN';
+  document.documentElement.lang=current.lang;
+  const el=document.querySelector('nav');
+  const data=zh?[['zh','LibRSI'],['en','English'],['zh','中文'],['zh-系统架构','架构'],['results','实验结果'],['zh-快速上手','快速上手']]:
+  [['en','LibRSI'],['en','English'],['zh','中文'],['en-architecture','Architecture'],['findings','Results'],['en-quickstart','Quickstart']];
+  Array.from(el.children).forEach((a,i)=>{
+    a.href='#'+data[i][0];if(i)a.textContent=data[i][1];
+    a.classList.toggle('on',i>0&&data[i][0]===current.id);
+  });
+  zoom.querySelector('button').textContent=zh?'关闭 ×':'Close ×';
+  if(target===current)window.scrollTo(0,0);
+  else Promise.all([...current.querySelectorAll('img')].map(img=>img.decode().catch(()=>{}))).then(()=>{if(!current.hidden)target.scrollIntoView()});
+}
+window.addEventListener('hashchange',render);render();
+</script></body></html>

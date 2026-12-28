@@ -1,0 +1,27 @@
+# Paper algorithm defaults. Prepare the external ToolBench catalog before use.
+base: decico.yaml
+# External ToolGrad data is not generated from observed BFCL failure types.
+qualification:
+  min_failure_types: 0
+librsi:
+  operators:
+    data:
+      name: toolgrad_data
+      params:
+        catalog_path: null
+        catalog_sha256: null
+        workflows: 500
+        steps: 10
+        batch_size: 50
+        num_proposals: 3
+        max_attempts: 3
+        workers: 3
+        candidate_tools: 10
+        distractors: embedding
+        negative_ratio: 0.0
+        training:
+          epochs: 3
+          learning_rate: 0.00001
+          effective_batch_size: 2
+          min_samples: 8
+          min_tasks: 2

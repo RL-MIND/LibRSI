@@ -1,0 +1,60 @@
+{
+  "sources": [
+    {
+      "name": "bfcl",
+      "files": [
+        {
+          "category": "simple_python",
+          "path": "data/source/bfcl-simple_python-questions.jsonl",
+          "answer_path": "data/source/bfcl-simple_python-answers.jsonl"
+        },
+        {
+          "category": "multiple",
+          "path": "data/source/bfcl-multiple-questions.jsonl",
+          "answer_path": "data/source/bfcl-multiple-answers.jsonl"
+        },
+        {
+          "category": "parallel",
+          "path": "data/source/bfcl-parallel-questions.jsonl",
+          "answer_path": "data/source/bfcl-parallel-answers.jsonl"
+        },
+        {
+          "category": "parallel_multiple",
+          "path": "data/source/bfcl-parallel_multiple-questions.jsonl",
+          "answer_path": "data/source/bfcl-parallel_multiple-answers.jsonl"
+        },
+        {
+          "category": "multi_turn_base",
+          "path": "data/source/bfcl-multi_turn_base-questions.jsonl",
+          "answer_path": "data/source/bfcl-multi_turn_base-answers.jsonl"
+        },
+        {
+          "category": "multi_turn_miss_func",
+          "path": "data/source/bfcl-multi_turn_miss_func-questions.jsonl",
+          "answer_path": "data/source/bfcl-multi_turn_miss_func-answers.jsonl",
+          "excluded_ids": {
+            "multi_turn_miss_func_49": "Upstream reference calls tail in turn 1 (zero-based), but missed_function withholds tail until turn 3; structurally impossible under the published tool schedule."
+          }
+        },
+        {
+          "category": "multi_turn_miss_param",
+          "path": "data/source/bfcl-multi_turn_miss_param-questions.jsonl",
+          "answer_path": "data/source/bfcl-multi_turn_miss_param-answers.jsonl"
+        },
+        {
+          "category": "multi_turn_long_context",
+          "path": "data/source/bfcl-multi_turn_long_context-questions.jsonl",
+          "answer_path": "data/source/bfcl-multi_turn_long_context-answers.jsonl"
+        }
+      ]
+    }
+  ],
+  "provenance_note": "Resplit public static BFCL; historical exposure exists. New base model/state only; no historical adapters/pools/posteriors. No claim of a previously unseen benchmark. Multi-turn: pinned BFCL v4, 200 tasks per category; shared base scenario IDs remain in one split across all four variants.",
+  "role_minimum_groups_per_category": {
+    "improve": 40,
+    "selection": 40,
+    "meta_eval": 16,
+    "audit": 40,
+    "sealed_test": 40
+  }
+}

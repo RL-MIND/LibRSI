@@ -1,0 +1,7 @@
+# Teacher-assisted variant for comparison with the existing GEPA proposer.
+base: metarsi-harness.yaml
+librsi:
+  operators:
+    harness:
+      params:
+        proposer: teacher

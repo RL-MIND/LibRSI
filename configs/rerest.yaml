@@ -1,0 +1,22 @@
+# Two independently trained adapters on the same immutable Student base.
+base: decico.yaml
+librsi:
+  operators:
+    data:
+      name: rerest_data
+      params:
+        samples_per_task: 3
+        max_tasks: 256
+        temperature: 0.7
+        reflector_training:
+          epochs: 1
+          learning_rate: 0.0001
+          effective_batch_size: 8
+          min_samples: 8
+          min_tasks: 2
+        student_training:
+          epochs: 1
+          learning_rate: 0.0001
+          effective_batch_size: 8
+          min_samples: 8
+          min_tasks: 2

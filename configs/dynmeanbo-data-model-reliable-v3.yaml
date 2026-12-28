@@ -1,0 +1,5 @@
+base: dynmeanbo-data-model-reliable-v2.yaml
+structured_output_recovery:
+  version: 1
+  max_repairs: 2
+  exhaustion: task_failure

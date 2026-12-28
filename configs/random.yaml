@@ -1,0 +1,4 @@
+base: decico.yaml
+librsi:
+  selector:
+    name: random

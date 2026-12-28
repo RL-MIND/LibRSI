@@ -1,0 +1,13 @@
+base: metarsi-harness.yaml
+iterations: 6
+operators: [harness]
+context_overflow_policy: task_failure
+episode_failure_policy: task_failure
+infra_retries: 2
+parallel_evaluation:
+  enabled: false
+serving_requirements:
+  student:
+    max_model_len: 131072
+  teacher:
+    max_model_len: 131072

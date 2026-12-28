@@ -1,0 +1,8 @@
+base: llambo.yaml
+iterations: 6
+operators: [model]
+librsi:
+  selector:
+    name: fixed_order
+# Requires an already qualified accepted training pool; this operator does not
+# bootstrap data. Use llambo.yaml with Data enabled when starting from no pool.

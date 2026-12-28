@@ -1,0 +1,5 @@
+base: toolgrad-simulator.yaml
+librsi:
+  operators:
+    harness:
+      name: gepa_harness

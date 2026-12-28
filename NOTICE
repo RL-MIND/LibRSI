@@ -1,0 +1,26 @@
+LibRSI
+This distribution preserves the Apache License 2.0 text and the attribution
+from the earlier DeciCo-RSI source tree. Third-party material retains its
+own license. No rights to external datasets or model weights are conveyed.
+
+DeciCo-RSI v0.1
+Project code is distributed under Apache License 2.0. Third-party files retain
+their original notices and licenses. No ownership of upstream code is claimed.
+
+BFCL Python AST checker and the multi-turn backend helpers are derived from
+ShishirPatil/gorilla, revision 6ea57973c7a6097fd7c5915698c54c17c5b1b6c8.
+See decico_rsi/third_party/bfcl_{ast,multi}/LICENSE and UPSTREAM.json.
+Multi-turn utilities are included for compatibility. LibRSI v1 uses
+single-turn BFCL. No benchmark question or answer sets are distributed.
+ACE prompts: see librsi/third_party/ace/LICENSE.txt and SOURCE.txt.
+ReasoningBank prompts: Copyright 2026 Google LLC, Apache License 2.0.
+See librsi/third_party/reasoningbank for the original headers.
+
+Changes for this source distribution include portable v1 profiles,
+paired evaluation checks, nomination and artifact tracing, the scheduling
+interface, offline tests, packaging and documentation.
+
+Institutional logos
+The Nanjing University and Ant Group logos in docs/assets/ are from the
+title page of the LibRSI technical report. Each belongs to its respective
+organization. They are not distributed under the project's code license.

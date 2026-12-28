@@ -1,0 +1,6 @@
+base: rerest.yaml
+iterations: 6
+operators: [data]
+librsi:
+  selector:
+    name: fixed_order

@@ -1,0 +1,39 @@
+# ReasoningBank core on BFCL, using only the current student.
+# Explicit module:Class keeps the builtin registry and existing defaults intact.
+base: decico.yaml
+iterations: 6
+operators: [harness]
+librsi:
+  selector:
+    name: harness_only
+  operators:
+    harness:
+      name: librsi.operators.reasoningbank:ReasoningBankHarness
+      params:
+        train_size: 32
+        val_size: 32
+        max_metric_calls: 128
+        max_role_calls: 128
+        top_k: 1
+        max_context_chars: 12000
+        max_experiences: 256
+        max_prompt_chars: 180000
+context_overflow_policy: task_failure
+episode_failure_policy: task_failure
+infra_retries: 2
+parallel_evaluation:
+  enabled: false
+serving_requirements:
+  student:
+    max_model_len: 131072
+  teacher: null
+inference_mode: student_only
+teacher: null
+data_service: null
+user_simulator: null
+operator_assistance:
+  enabled: false
+candidate_batch:
+  enabled: false
+nested_rsi:
+  enabled: false

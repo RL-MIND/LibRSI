@@ -1,0 +1,13 @@
+base: rerest-gepa.yaml
+recipe_space:
+  learning_rate:
+    max: 0.0001
+librsi:
+  operators:
+    model:
+      name: llambo_model
+      params:
+        max_trainings: 2
+        n_candidates: 4
+        surrogate_samples: 3
+        eval_size: 32

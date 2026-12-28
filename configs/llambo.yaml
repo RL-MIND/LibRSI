@@ -1,0 +1,14 @@
+base: decico.yaml
+context_overflow_policy: task_failure
+episode_failure_policy: task_failure
+librsi:
+  operators:
+    model:
+      name: llambo_model
+      params:
+        max_trainings: 2
+        n_candidates: 4
+        surrogate_samples: 3
+        eval_size: 32
+        proposal_attempts: 2
+        alpha: -0.2

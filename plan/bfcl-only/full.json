@@ -1,0 +1,406 @@
+{
+  "data": "REGENERATED_BY_PREPARE/partition",
+  "seed": 2026100801,
+  "data_training": {
+    "min_new_samples": 64,
+    "stall_cycles": 3,
+    "retry_tasks": 24,
+    "max_cycles": 4,
+    "max_seconds": null,
+    "max_task_attempts": 3,
+    "min_new_verified_train_samples": 8,
+    "novelty_feedback": true,
+    "refresh_generation_entities": true
+  },
+  "iterations": 12,
+  "operators": [
+    "data",
+    "harness",
+    "model"
+  ],
+  "improve_tasks": 0,
+  "selection_tasks": 321,
+  "audit_tasks": 321,
+  "domains": [
+    "bfcl"
+  ],
+  "max_steps": 100,
+  "max_errors": 10,
+  "eval_temperature": 0.0,
+  "production_temperature": 0.4,
+  "workers": 8,
+  "task_timeout": null,
+  "acceptance_alpha": 0.1,
+  "cost_weight": 0.0,
+  "infra_retries": 1,
+  "gate_confirm_reruns": 2,
+  "gate_fresh_baseline": true,
+  "synthesis": {
+    "n_tasks": 12,
+    "max_repair_rounds": 3,
+    "sandbox_timeout_s": 90,
+    "near_dup_threshold": 0.6,
+    "per_target_cap": 6
+  },
+  "synthesis_domains": [],
+  "qualification": {
+    "min_samples": 64,
+    "min_tasks": 16,
+    "min_domains": 1,
+    "min_failure_types": 1
+  },
+  "training": {
+    "method": "completion_only_sft",
+    "lora_rank": 16,
+    "lora_alpha": 32,
+    "lora_dropout": 0.05,
+    "max_length": 16384,
+    "learning_rate": 1e-05,
+    "effective_batch_size": 16,
+    "epochs": 1,
+    "data_mixture": "uniform",
+    "warmup_ratio": 0.05,
+    "max_validation_loss_increase": 0.05,
+    "gpu": "2",
+    "gpu_min_free_mb": 60000,
+    "gpu_wait_minutes": 120,
+    "source_weights": {
+      "bfcl/simple_python": 0.125,
+      "bfcl/multiple": 0.125,
+      "bfcl/parallel": 0.125,
+      "bfcl/parallel_multiple": 0.125,
+      "bfcl/multi_turn_base": 0.125,
+      "bfcl/multi_turn_miss_func": 0.125,
+      "bfcl/multi_turn_miss_param": 0.125,
+      "bfcl/multi_turn_long_context": 0.125
+    },
+    "gpu_training_reserve_mb": 8192,
+    "max_training_hours": 12,
+    "max_steps": 0,
+    "failure_weight": 2.0,
+    "initialization": "latest_accepted",
+    "sampling": "full_coverage_v1"
+  },
+  "recipe_space": {
+    "learning_rate": {
+      "type": "log_float",
+      "min": 2e-06,
+      "max": 5e-05,
+      "significant_digits": 3
+    },
+    "effective_batch_size": [
+      4,
+      8,
+      16,
+      32
+    ],
+    "failure_weight": {
+      "type": "float",
+      "min": 1.0,
+      "max": 4.0,
+      "significant_digits": 3
+    },
+    "epochs": {
+      "type": "int",
+      "min": 1,
+      "max": 3
+    }
+  },
+  "experiment_mode": "pilot",
+  "acceptance_rule": "net_improvement",
+  "gate_confirmation_scope": "full",
+  "term_iterations": 12,
+  "data_assistance": {
+    "enabled": false,
+    "trigger_attempts": 1,
+    "paired_seeds": 2,
+    "harness_candidates": 1,
+    "max_failed_tasks": 2,
+    "joint_diagnosis": true,
+    "teacher_harness_candidates": 1
+  },
+  "_observed_execution_guard": true,
+  "_observed_fact_ledger": true,
+  "_observed_reply_review": true,
+  "data_service": {
+    "model": "Qwen3.8-27B",
+    "api_base": "http://127.0.0.1:5058/v1",
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    }
+  },
+  "rule_revision_mode": "frozen",
+  "improvement_experience": true,
+  "meta_evaluation_tasks_per_domain": 129,
+  "meta_evaluation_repeats": 3,
+  "final_evaluation_repeats": 5,
+  "final_compare_baseline": true,
+  "final_evaluate_audit": true,
+  "serving_requirements": {
+    "student": {
+      "model": "Qwen3.5-35B-A3B",
+      "max_model_len": 32768
+    },
+    "teacher": {
+      "model": "Qwen3.8-27B",
+      "max_model_len": 32768
+    }
+  },
+  "context_overflow_policy": "invalid_comparison",
+  "robust_gate": {
+    "source_weights": {
+      "bfcl/simple_python": 0.125,
+      "bfcl/multiple": 0.125,
+      "bfcl/parallel": 0.125,
+      "bfcl/parallel_multiple": 0.125,
+      "bfcl/multi_turn_base": 0.125,
+      "bfcl/multi_turn_miss_func": 0.125,
+      "bfcl/multi_turn_miss_param": 0.125,
+      "bfcl/multi_turn_long_context": 0.125
+    },
+    "minimum_gain": 0.0,
+    "maximum_source_regression": 0.01,
+    "alpha": 0.05,
+    "maximum_comparisons": 12,
+    "bootstrap_replicates": 10000,
+    "minimum_selection_groups": {
+      "bfcl/simple_python": 40,
+      "bfcl/multiple": 40,
+      "bfcl/parallel": 40,
+      "bfcl/parallel_multiple": 40,
+      "bfcl/multi_turn_base": 40,
+      "bfcl/multi_turn_miss_func": 40,
+      "bfcl/multi_turn_miss_param": 40,
+      "bfcl/multi_turn_long_context": 40
+    },
+    "minimum_meta_groups": {
+      "bfcl/simple_python": 16,
+      "bfcl/multiple": 16,
+      "bfcl/parallel": 16,
+      "bfcl/parallel_multiple": 16,
+      "bfcl/multi_turn_base": 16,
+      "bfcl/multi_turn_miss_func": 16,
+      "bfcl/multi_turn_miss_param": 16,
+      "bfcl/multi_turn_long_context": 16
+    },
+    "minimum_final_groups": {
+      "audit": {
+        "bfcl/simple_python": 40,
+        "bfcl/multiple": 40,
+        "bfcl/parallel": 40,
+        "bfcl/parallel_multiple": 40,
+        "bfcl/multi_turn_base": 40,
+        "bfcl/multi_turn_miss_func": 40,
+        "bfcl/multi_turn_miss_param": 40,
+        "bfcl/multi_turn_long_context": 40
+      },
+      "sealed_test": {
+        "bfcl/simple_python": 40,
+        "bfcl/multiple": 40,
+        "bfcl/parallel": 40,
+        "bfcl/parallel_multiple": 40,
+        "bfcl/multi_turn_base": 40,
+        "bfcl/multi_turn_miss_func": 40,
+        "bfcl/multi_turn_miss_param": 40,
+        "bfcl/multi_turn_long_context": 40
+      }
+    },
+    "decision_mode": "positive_mean",
+    "selection_policy": {
+      "minimum_gain": 0.0
+    }
+  },
+  "rule_propose_at_end": false,
+  "nested_rsi": {
+    "enabled": true,
+    "harness": {
+      "max_candidates": 3,
+      "max_seconds": null,
+      "max_episodes": null,
+      "target_tasks": 6,
+      "control_tasks": 6,
+      "repeats": 2
+    },
+    "model": {
+      "max_candidates": 2,
+      "max_seconds": 115200,
+      "max_episodes": null,
+      "target_tasks": 6,
+      "control_tasks": 3,
+      "repeats": 2
+    }
+  },
+  "operator_assistance": {
+    "enabled": true,
+    "protocol_version": 4,
+    "teacher_backend": "configured_data_service",
+    "harness": {
+      "enabled": true,
+      "student_candidates": 2,
+      "teacher_candidates": 1,
+      "stop_after_local_pass": false,
+      "max_teacher_events_per_campaign": null,
+      "transfer_target_tasks": 2,
+      "transfer_control_tasks": 2
+    },
+    "model": {
+      "enabled": true,
+      "trigger_on": [
+        "inner_behavior_rejected",
+        "training_health_rejected"
+      ],
+      "retry_timing": "same_context_session",
+      "max_teacher_events_per_context": 2,
+      "max_teacher_events_per_campaign": null,
+      "max_trainings_per_iteration": 2,
+      "recipe_reference": "formal_state",
+      "allow_grid_fallback": false,
+      "max_trainings_per_context": 4,
+      "max_train_seconds_per_context": 201600,
+      "revision_route": "selected_source_only",
+      "transfer_target_tasks": 2,
+      "transfer_control_tasks": 2
+    },
+    "teacher_calls": {
+      "max_format_repairs": 1
+    },
+    "experiment_arm": "decico_bfcl_dual_candidate",
+    "execution_role": "production",
+    "harness_feedback_mode": "adaptive_v3",
+    "model_recipe_mode": "feedback_revision",
+    "scheduler_rule_evolution": "disabled",
+    "session_budget": {
+      "max_proposal_calls": 64,
+      "max_wall_seconds": 172800,
+      "max_gpu_seconds": 201600,
+      "max_process_launches": 4
+    }
+  },
+  "model_training_seed": 2026100801,
+  "iteration_audit": true,
+  "improve_bfcl_tasks": 692,
+  "parallel_evaluation": {
+    "enabled": true,
+    "allowed_gpus": [
+      2,
+      3
+    ],
+    "excluded_gpus": [
+      0,
+      1
+    ],
+    "primary_gpus": [
+      2,
+      3
+    ],
+    "max_parallel_seeds": 3,
+    "min_free_memory_mb": 76000,
+    "startup_timeout_seconds": 1200,
+    "auto_discover": false
+  },
+  "bayesian": {
+    "outer": "thompson",
+    "inner": "thompson"
+  },
+  "fixed1": {
+    "posterior_grouping": "failure",
+    "decision_tree_version": 2,
+    "snapshot": {
+      "max_samples": null,
+      "max_estimated_tokens": null,
+      "selection": "all_eligible_v1"
+    },
+    "bfcl_repair": {
+      "max_tasks": 24,
+      "variants_per_task": 3,
+      "max_attempts_per_variant": 2
+    },
+    "max_recipe_changes": 2
+  },
+  "fixed3": {
+    "version": 1,
+    "candidate_policy": "single_domain_evidence_v1",
+    "scoped_local_gain": false,
+    "policy_review_format_repairs": 1,
+    "inner_reward": {
+      "version": 1,
+      "local_success_reward": 0.05,
+      "formal_gain_weight": 2.0
+    }
+  },
+  "bfcl_only": {
+    "version": 1,
+    "profile": "decico_bfcl_dual_candidate_v1",
+    "categories": [
+      "simple_python",
+      "multiple",
+      "parallel",
+      "parallel_multiple",
+      "multi_turn_base",
+      "multi_turn_miss_func",
+      "multi_turn_miss_param",
+      "multi_turn_long_context"
+    ],
+    "audit_learning_access": false,
+    "generation": {
+      "max_parents": null,
+      "tasks_per_parent": 8,
+      "solver_policy": "student_first_ts",
+      "max_solver_retries": 2,
+      "student_temperature": 0.2,
+      "minimum_samples_per_category": 8,
+      "minimum_groups_per_category": 4,
+      "minimum_correction_samples": 16,
+      "minimum_correction_groups": 8,
+      "correction": {
+        "max_parents": null,
+        "max_seconds": null,
+        "solver_policy": "student_first_ts"
+      },
+      "replay": {
+        "enabled": true,
+        "max_samples": null,
+        "source": "improve_gold_stability_only"
+      }
+    },
+    "scoring": "bfcl-python-ast-6ea57973c7a6+multiturn-safe-v1",
+    "training_context_policy": "drop_overlong_then_requalify_v2"
+  },
+  "harness_search": {
+    "version": 1,
+    "local_rule": "net_gain",
+    "selection": "best_local",
+    "retain_verified_demonstrations": true
+  },
+  "student": {
+    "name": "Qwen3.5-35B-A3B",
+    "path": "/models/Qwen3.5-35B-A3B"
+  },
+  "teacher": {
+    "name": "Qwen3.8-27B",
+    "path": "/models/Qwen3.8-27B"
+  },
+  "model_architecture_policy": "preserved_models_gdn_v1",
+  "serving_backend": {
+    "version": 1,
+    "vllm_version": "0.17.1",
+    "student_gdn_prefill": "fla",
+    "teacher_gdn_prefill": "fla",
+    "receipt_dirs": {}
+  },
+  "candidate_batch": {
+    "version": 1,
+    "enabled": true,
+    "harness_selection_candidates": 2,
+    "model_selection_candidates": 2,
+    "explore_model_after_success": true,
+    "freeze_posterior": true,
+    "selection_episode_budget": null
+  },
+  "bfcl_multiturn": {
+    "scoring": "bfcl-multiturn-state-response-6ea57973c7a6-safe-v1",
+    "max_steps_per_turn": 20,
+    "generation": "verified_parent_prefix",
+    "same_family_same_split": true
+  }
+}

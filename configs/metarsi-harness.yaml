@@ -1,0 +1,17 @@
+# Restricted MetaRSI Harness-RSI; other slots retain their DeciCo implementations.
+base: decico.yaml
+librsi:
+  operators:
+    harness:
+      name: metarsi_harness
+      params:
+        proposer: student
+        max_metric_calls: 1024
+        train_size: 128
+        val_size: 64
+        max_shards: 4
+        shard_size: 8
+        candidates_per_shard: 2
+        temperature: 0.7
+        max_prompt_chars: 32000
+        max_active_chars: 12000

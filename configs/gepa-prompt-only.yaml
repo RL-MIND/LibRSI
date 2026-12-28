@@ -1,0 +1,12 @@
+# Preserve the first integration's single-component search as an ablation.
+base: gepa.yaml
+librsi:
+  operators:
+    harness:
+      params:
+        components: [instructions_extra]
+        max_metric_calls: 128
+        train_size: 32
+        val_size: 16
+        reflection_minibatch_size: 4
+        trace_chars: 12000

@@ -1,0 +1,12 @@
+# A real, deliberately simple Harness example; no claimed performance benefit.
+base: decico.yaml
+librsi:
+  selector:
+    name: fixed_order
+    params:
+      order: [data, harness, model]
+  operators:
+    harness:
+      name: instruction_harness
+      params:
+        instruction: "Before a tool call, verify required argument names and declared types."

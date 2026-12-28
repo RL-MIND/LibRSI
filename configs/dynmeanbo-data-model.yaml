@@ -1,0 +1,53 @@
+base: decico.yaml
+iterations: 6
+term_iterations: 6
+operators: [data, model]
+librsi:
+  selector:
+    name: librsi.selectors.dynmeanbo:AlternatingDataModel
+  operators:
+    data:
+      name: decico_data
+    model:
+      name: librsi.operators.dynmeanbo:DynMeanBOModel
+      params:
+        n_initial: 4
+        trials: 6
+        rho: 0.4
+        decay: 1.0
+        amplitude: 1.0
+        offset: 0.0
+        val_size: 64
+        acquisition: ei
+dynmeanbo_student_data:
+  version: 1
+  solver_sources: [student_retry]
+inference_mode: student_only
+teacher: null
+data_service: null
+user_simulator: null
+serving_requirements:
+  student:
+    max_model_len: 131072
+  teacher: null
+training:
+  gpu: '3'
+  gpu_min_free_mb: 100000
+  gpu_wait_minutes: 30
+  initialization: latest_accepted
+parallel_evaluation:
+  enabled: false
+  allowed_gpus: [1]
+  primary_gpus: [1]
+  excluded_gpus: [0, 2, 3]
+operator_assistance:
+  enabled: false
+data_assistance:
+  enabled: false
+candidate_batch:
+  enabled: false
+nested_rsi:
+  enabled: false
+context_overflow_policy: task_failure
+episode_failure_policy: task_failure
+infra_retries: 2

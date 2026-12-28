@@ -1,0 +1,6 @@
+base: gepa.yaml
+librsi:
+  operators:
+    harness:
+      params:
+        use_merge: true

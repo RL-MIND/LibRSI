@@ -1,0 +1,6 @@
+base: toolgrad-bfcl.yaml
+operators: [data, harness, model]
+librsi:
+  operators:
+    harness:
+      name: gepa_harness

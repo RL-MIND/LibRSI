@@ -1,0 +1,230 @@
+{
+  "bfcl": {
+    "execution": {},
+    "gepa": {
+      "train_size": 437,
+      "val_size": 16,
+      "max_metric_calls": 256,
+      "reflection_minibatch_size": 3,
+      "components": [
+        "instructions_extra",
+        "workflow_steps",
+        "tool_notes",
+        "memory.entries"
+      ],
+      "use_merge": false,
+      "trace_chars": 12000
+    },
+    "reasoningbank": {
+      "train_size": 437,
+      "val_size": 16,
+      "max_metric_calls": 256,
+      "max_role_calls": 1024,
+      "top_k": 1,
+      "max_context_chars": 12000,
+      "max_experiences": 256,
+      "max_prompt_chars": 180000
+    },
+    "rerest": {
+      "samples_per_task": 3,
+      "max_tasks": 256,
+      "temperature": 0.7,
+      "reflector_training": {
+        "epochs": 1,
+        "learning_rate": 0.0001,
+        "effective_batch_size": 8,
+        "min_samples": 8,
+        "min_tasks": 2
+      },
+      "student_training": {
+        "epochs": 1,
+        "learning_rate": 0.0001,
+        "effective_batch_size": 8,
+        "min_samples": 8,
+        "min_tasks": 2
+      }
+    },
+    "dynmeanbo": {
+      "n_initial": 2,
+      "trials": 6,
+      "rho": 0.5,
+      "val_size": 32,
+      "acquisition": "ei"
+    },
+    "llambo": {
+      "max_trainings": 6,
+      "n_candidates": 4,
+      "surrogate_samples": 3,
+      "eval_size": 32,
+      "proposal_attempts": 2,
+      "alpha": -0.2
+    },
+    "ace": {
+      "train_size": 128,
+      "val_size": 16,
+      "max_metric_calls": 256
+    },
+    "metaharness": {
+      "train_size": 100,
+      "val_size": 16,
+      "max_metric_calls": 256
+    },
+    "toolgrad": {}
+  },
+  "alfworld": {
+    "execution": {
+      "max_steps": 50,
+      "seconds": 1200,
+      "request_timeout": 600,
+      "temperature": 0.0,
+      "available_actions": false
+    },
+    "gepa": {
+      "train_size": 500,
+      "val_size": 16,
+      "max_metric_calls": 256,
+      "reflection_minibatch_size": 3,
+      "components": [
+        "instructions_extra",
+        "workflow_steps",
+        "tool_notes",
+        "memory.entries"
+      ],
+      "use_merge": false,
+      "trace_chars": 12000
+    },
+    "reasoningbank": {
+      "train_size": 500,
+      "val_size": 16,
+      "max_metric_calls": 256,
+      "max_role_calls": 1024,
+      "top_k": 1,
+      "max_context_chars": 12000,
+      "max_experiences": 256,
+      "max_prompt_chars": 180000
+    },
+    "rerest": {
+      "samples_per_task": 2,
+      "max_tasks": 96,
+      "temperature": 0.7,
+      "reflector_training": {
+        "epochs": 1,
+        "learning_rate": 0.0001,
+        "effective_batch_size": 8,
+        "min_samples": 8,
+        "min_tasks": 2
+      },
+      "student_training": {
+        "epochs": 1,
+        "learning_rate": 0.0001,
+        "effective_batch_size": 8,
+        "min_samples": 8,
+        "min_tasks": 2
+      }
+    },
+    "dynmeanbo": {
+      "n_initial": 2,
+      "trials": 6,
+      "rho": 0.5,
+      "val_size": 32,
+      "acquisition": "ei"
+    },
+    "llambo": {
+      "max_trainings": 6,
+      "n_candidates": 4,
+      "surrogate_samples": 3,
+      "eval_size": 32,
+      "proposal_attempts": 2,
+      "alpha": -0.2
+    },
+    "ace": {
+      "train_size": 128,
+      "val_size": 16,
+      "max_metric_calls": 256
+    },
+    "metaharness": {
+      "train_size": 100,
+      "val_size": 16,
+      "max_metric_calls": 256
+    },
+    "toolgrad": {}
+  },
+  "webshop": {
+    "execution": {
+      "max_steps": 50,
+      "seconds": 1200,
+      "request_timeout": 600,
+      "temperature": 0.0,
+      "available_actions": false
+    },
+    "gepa": {
+      "train_size": 723,
+      "val_size": 16,
+      "max_metric_calls": 256,
+      "reflection_minibatch_size": 3,
+      "components": [
+        "instructions_extra",
+        "workflow_steps",
+        "tool_notes",
+        "memory.entries"
+      ],
+      "use_merge": false,
+      "trace_chars": 12000
+    },
+    "reasoningbank": {
+      "train_size": 723,
+      "val_size": 16,
+      "max_metric_calls": 256,
+      "max_role_calls": 1024,
+      "top_k": 1,
+      "max_context_chars": 12000,
+      "max_experiences": 256,
+      "max_prompt_chars": 180000
+    },
+    "rerest": {
+      "samples_per_task": 2,
+      "max_tasks": 96,
+      "temperature": 0.7,
+      "reflector_training": {
+        "epochs": 1,
+        "learning_rate": 0.0001,
+        "effective_batch_size": 8,
+        "min_samples": 8,
+        "min_tasks": 2
+      },
+      "student_training": {
+        "epochs": 1,
+        "learning_rate": 0.0001,
+        "effective_batch_size": 8,
+        "min_samples": 8,
+        "min_tasks": 2
+      }
+    },
+    "dynmeanbo": {
+      "n_initial": 2,
+      "trials": 6,
+      "rho": 0.5,
+      "val_size": 32,
+      "acquisition": "ei"
+    },
+    "llambo": {
+      "max_trainings": 6,
+      "n_candidates": 4,
+      "surrogate_samples": 3,
+      "eval_size": 32,
+      "proposal_attempts": 2,
+      "alpha": -0.2
+    },
+    "ace": {
+      "train_size": 128,
+      "val_size": 16,
+      "max_metric_calls": 256
+    },
+    "metaharness": {
+      "train_size": 100,
+      "val_size": 16,
+      "max_metric_calls": 256
+    },
+    "toolgrad": {}
+  }
+}

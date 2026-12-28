@@ -1,0 +1,8 @@
+base: decico-data-llambo-model-alternating.yaml
+training:
+  gpu: '1'
+parallel_evaluation:
+  allowed_gpus: [1]
+  primary_gpus: [1]
+data_service:
+  api_base: http://127.0.0.1:16568/v1

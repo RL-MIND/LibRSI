@@ -1,0 +1,47 @@
+# Stage two, experiment 6: an independent BFCL run from the original Student.
+base: rerest.yaml
+iterations: 6
+operators: [data, harness, model]
+workers: 8
+infra_retries: 2
+context_overflow_policy: task_failure
+episode_failure_policy: task_failure
+iteration_audit: true
+qualification:
+  min_failure_types: 0
+parallel_evaluation:
+  enabled: false
+training:
+  initialization: latest_accepted
+recipe_space:
+  learning_rate:
+    max: 0.0001
+librsi:
+  selector:
+    name: fixed_order
+    params:
+      order: [data, harness, model]
+      strict: true
+  operators:
+    harness:
+      name: metarsi_harness
+      params:
+        proposer: student
+        max_metric_calls: 1024
+        train_size: 128
+        val_size: 64
+        max_shards: 4
+        shard_size: 8
+        candidates_per_shard: 2
+        temperature: 0.7
+        max_prompt_chars: 32000
+        max_active_chars: 12000
+    model:
+      name: llambo_model
+      params:
+        max_trainings: 2
+        n_candidates: 4
+        surrogate_samples: 3
+        eval_size: 32
+        proposal_attempts: 2
+        alpha: -0.2

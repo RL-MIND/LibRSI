@@ -1,0 +1,2 @@
+# Optional official optimizer. Teacher calls use LibRSI's existing model client.
+gepa==0.1.4

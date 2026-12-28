@@ -1,0 +1,18 @@
+base: decico.yaml
+librsi:
+  operators:
+    harness:
+      name: gepa_harness
+      params:
+        components: [instructions_extra, workflow_steps, tool_notes, memory.entries]
+        max_metric_calls: 1024
+        train_size: 128
+        val_size: 64
+        reflection_minibatch_size: 3
+        reflection_temperature: 0.7
+        trace_chars: null
+        candidate_selection_strategy: pareto
+        skip_perfect_score: true
+        use_merge: false
+        max_merge_invocations: 5
+        merge_val_overlap_floor: 5

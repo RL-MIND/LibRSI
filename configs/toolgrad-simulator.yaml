@@ -1,0 +1,10 @@
+# Auxiliary simulator generation with four-category static BFCL evaluation.
+base: toolgrad.yaml
+librsi:
+  operators:
+    data:
+      name: toolgrad_data
+      params:
+        backend: bfcl_simulator
+        workflows: 50
+        negative_ratio: 0.0

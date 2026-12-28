@@ -1,0 +1,45 @@
+# Single Harness operator, six persistent ACE adaptation rounds.
+base: decico.yaml
+iterations: 6
+operators: [harness]
+librsi:
+  selector:
+    name: harness_only
+  operators:
+    harness:
+      name: ace_harness
+      params:
+        train_size: 128
+        val_size: 64
+        num_epochs: 1
+        max_reflection_rounds: 3
+        curator_frequency: 1
+        eval_every: 32
+        max_metric_calls: 1024
+        playbook_token_budget: 80000
+        use_ground_truth: true
+        post_update_eval: true
+        reflector: student
+        curator: student
+        semantic_dedup: false  # matches supplied upstream default; optional grow/refine below
+context_overflow_policy: task_failure
+episode_failure_policy: task_failure
+infra_retries: 2
+parallel_evaluation:
+  enabled: false
+serving_requirements:
+  student:
+    max_model_len: 131072
+  teacher: null
+
+# No auxiliary model service or weights; every ACE role uses the Student.
+inference_mode: student_only
+teacher: null
+data_service: null
+user_simulator: null
+operator_assistance:
+  enabled: false
+candidate_batch:
+  enabled: false
+nested_rsi:
+  enabled: false

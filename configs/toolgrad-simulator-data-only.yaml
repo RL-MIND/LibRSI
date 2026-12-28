@@ -1,0 +1,6 @@
+base: toolgrad-simulator.yaml
+iterations: 6
+operators: [data]
+librsi:
+  selector:
+    name: fixed_order

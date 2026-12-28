@@ -1,0 +1,32 @@
+{
+  "repository": "https://github.com/ShishirPatil/gorilla",
+  "commit": "6ea57973c7a6097fd7c5915698c54c17c5b1b6c8",
+  "license": "Apache-2.0",
+  "scope": "Python AST only; JSON prompt with exact original function names; model registry replaced by one identity-name adapter",
+  "files": {
+    "ast_checker.py": {
+      "upstream_sha256": "2aae7a68461a8f76c0be3894c8901b66b56967a1989d3ab066051e3fb97f1538",
+      "vendored_sha256": "8b2e9e0e793f2de25c5894079af580fe97ab05c1d69d8939283d6793021d9e4c"
+    },
+    "enums.py": {
+      "upstream_sha256": "2182becfa2a1d071ee1db30db593b4758c6bf866aa12d2d4b8daf09175ea518a",
+      "vendored_sha256": "2182becfa2a1d071ee1db30db593b4758c6bf866aa12d2d4b8daf09175ea518a"
+    },
+    "type_mappings.py": {
+      "upstream_sha256": "1702fb67afbe2c492608e58e2b7d02e46381f50166b47f3c952f76e34c7cd3bd",
+      "vendored_sha256": "1702fb67afbe2c492608e58e2b7d02e46381f50166b47f3c952f76e34c7cd3bd"
+    },
+    "java_type_converter.py": {
+      "upstream_sha256": "2fd4f4b0443b3dd974a1723bb4e45c086d7b352631062da7807ad1ad40706604",
+      "vendored_sha256": "bf626403ea2980448ba5228c8bdbc69781e5c2a4d8e8320f80acff1ba889b24a"
+    },
+    "js_type_converter.py": {
+      "upstream_sha256": "a114e9ff75c025cb52787ac33d6c2fbaa390905c6125a2b3c6afebab232bb5e4",
+      "vendored_sha256": "db91720f080b8c8a35263999dff6e4f112ce53814abe3d1eac89677da05913ce"
+    },
+    "LICENSE": {
+      "upstream_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "vendored_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+    }
+  }
+}

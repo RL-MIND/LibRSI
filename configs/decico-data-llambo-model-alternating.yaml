@@ -1,0 +1,14 @@
+base: llambo.yaml
+iterations: 6
+operators: [data, model]
+training:
+  gpu: '0'
+parallel_evaluation:
+  enabled: false
+  allowed_gpus: [0]
+  excluded_gpus: []
+  primary_gpus: [0]
+  auto_discover: false
+librsi:
+  selector:
+    name: librsi.selectors.alternating:AlternatingDataModel

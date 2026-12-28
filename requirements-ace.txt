@@ -1,0 +1,4 @@
+# Versions from supplied ACE uv.lock. Base runtime dependencies remain requirements.txt.
+tiktoken==0.12.0
+# Required only by ace-harness-refine.yaml (CPU embedding model weights also needed).
+sentence-transformers==5.2.3

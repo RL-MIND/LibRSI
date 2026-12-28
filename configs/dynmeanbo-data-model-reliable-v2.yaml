@@ -1,0 +1,10 @@
+base: dynmeanbo-data-model.yaml
+workers: 1
+service_reliability:
+  version: 2
+  student_inflight: 1
+  generation_wall_seconds: 180
+  strict_call_json: true
+generation_recovery_protocol:
+  version: 1
+  json_call_array_cycles: true

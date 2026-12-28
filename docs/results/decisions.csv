@@ -1,0 +1,9 @@
+side,method,multiple,one,none,accepted,no_nomination,report_rejected,report_unresolved,verified_rejected,verified_unresolved
+Model-side,Re-ReST,11,1,0,43,1,27,1,27,1
+Model-side,ToolGrad,6,5,1,22,0,49,1,50,0
+Model-side,LLAMBO,3,2,7,11,56,5,0,5,0
+Model-side,DynMeanBO,11,1,0,39,0,33,0,33,0
+Harness-side,GEPA,5,7,0,22,36,14,0,14,0
+Harness-side,Meta-Harness,0,4,8,4,68,0,0,0,0
+Harness-side,ACE,1,2,9,4,55,13,0,13,0
+Harness-side,ReasoningBank,1,5,6,7,7,58,0,58,0

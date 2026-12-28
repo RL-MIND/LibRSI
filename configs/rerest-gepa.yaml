@@ -1,0 +1,6 @@
+# Example composition: Re-ReST Data, GEPA Harness, original DeciCo Model.
+base: rerest.yaml
+librsi:
+  operators:
+    harness:
+      name: gepa_harness

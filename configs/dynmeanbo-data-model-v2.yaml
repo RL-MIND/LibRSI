@@ -1,0 +1,5 @@
+# V2 changes data acceptance, not the dynamic-mean BO objective or weight gate.
+base: dynmeanbo-data-model-reliable-v3.yaml
+data_admission:
+  version: 2
+  mode: native_verified_qualified_pool_independent_of_weight_gate

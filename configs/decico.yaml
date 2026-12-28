@@ -1,0 +1,14 @@
+# BFCL experiments use the four single-turn categories with equal weights.
+base: ../plan/bfcl-only/full.json
+iterations: 12
+librsi:
+  version: 1
+  selector:
+    name: decico
+  operators:
+    data:
+      name: decico_data
+    harness:
+      name: decico_harness
+    model:
+      name: decico_model
