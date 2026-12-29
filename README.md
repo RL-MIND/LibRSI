@@ -91,8 +91,6 @@ The controller accepted at least two updates in **31 of 48 model-side runs** and
 
 > **Takeaway** · Model-side methods reached 88% of their final mean gain by round 3. They also adopted multiple updates more often. LibRSI records both events separately, so a score change alone never counts as evidence of adoption.
 
-[Results and figure data](docs/results.md) · [Decision data note](docs/results.md#decision-records)
-
 ## Who is LibRSI for?
 
 - **RSI researchers** can compare model and harness updates under the same evaluation rule.
@@ -164,7 +162,7 @@ Look for `COMPLETE`. Under `$RUN/native/`, each `round-*/decision.json` records 
 
 ## What’s next
 
-- [x] **LibRSI v1** · [View results](docs/results.md)
+- [x] **LibRSI v1**
 - [ ] **Technical report** is coming soon.
 - [ ] **LibRSI v2** · In progress
 - …

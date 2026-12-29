@@ -91,8 +91,6 @@
 
 > **核心发现** · 到第三轮，模型侧已达到最终平均收益的 88%，同一次运行中也更常出现多次采纳。LibRSI 分别记录成绩和决策，让研究者能核实分数变化时，智能体是否真的更新了。
 
-[完整结果与图表数据](docs/results.zh-CN.md) · [决策数据说明](docs/results.zh-CN.md#决策记录)
-
 ## 谁适合使用 LibRSI？
 
 - **RSI 研究者**可以在统一的评测规则下，对比模型侧和 Harness 侧的更新效果。
@@ -164,7 +162,7 @@ cat "$RUN/native/STATUS.json"
 
 ## 后续计划
 
-- [x] **LibRSI v1** · [查看实验结果](docs/results.zh-CN.md)
+- [x] **LibRSI v1**
 - [ ] **技术报告**即将发布
 - [ ] **LibRSI v2** · 研发中
 - ……

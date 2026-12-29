@@ -146,7 +146,6 @@ article h1,article h2,article h3{scroll-margin-top:16px}
 <blockquote>
 <p><strong>Takeaway</strong> · Model-side methods reached 88% of their final mean gain by round 3. They also adopted multiple updates more often. LibRSI records both events separately, so a score change alone never counts as evidence of adoption.</p>
 </blockquote>
-<p><a href="#findings">Results and figure data</a> · <a href="#findings-decision-records">Decision data note</a></p>
 <h2 id="en-who-is-librsi-for">Who is LibRSI for?</h2>
 <ul>
 <li><strong>RSI researchers</strong> can compare model and harness updates under the same evaluation rule.</li>
@@ -222,7 +221,7 @@ cat "$RUN/native/STATUS.json"
 <p>Look for <code>COMPLETE</code>. Under <code>$RUN/native/</code>, each <code>round-*/decision.json</code> records the update decision and Test metrics. The trace command writes <code>usage-summary.json</code>.</p>
 <h2 id="en-whats-next">What’s next</h2>
 <ul class="todo">
-<li><input checked="" disabled="" type="checkbox"/><strong>LibRSI v1</strong> · <a href="#findings">View results</a></li>
+<li><input checked="" disabled="" type="checkbox"/><strong>LibRSI v1</strong></li>
 <li><input disabled="" type="checkbox"/><strong>Technical report</strong> is coming soon.</li>
 <li><input disabled="" type="checkbox"/><strong>LibRSI v2</strong> · In progress</li>
 <li>…</li>
@@ -299,7 +298,6 @@ cat "$RUN/native/STATUS.json"
 <blockquote>
 <p><strong>核心发现</strong> · 到第三轮，模型侧已达到最终平均收益的 88%，同一次运行中也更常出现多次采纳。LibRSI 分别记录成绩和决策，让研究者能核实分数变化时，智能体是否真的更新了。</p>
 </blockquote>
-<p><a href="#results">完整结果与图表数据</a> · <a href="#results-决策记录">决策数据说明</a></p>
 <h2 id="zh-谁适合使用-librsi">谁适合使用 LibRSI？</h2>
 <ul>
 <li><strong>RSI 研究者</strong>可以在统一的评测规则下，对比模型侧和 Harness 侧的更新效果。</li>
@@ -375,7 +373,7 @@ cat "$RUN/native/STATUS.json"
 <p>终端输出 <code>COMPLETE</code> 表示实验完成。在 <code>$RUN/native/</code> 下，<code>round-*/decision.json</code> 记录各轮采纳决策和测试成绩，<code>usage-summary.json</code> 汇总资源用量。</p>
 <h2 id="zh-后续计划">后续计划</h2>
 <ul class="todo">
-<li><input checked="" disabled="" type="checkbox"/><strong>LibRSI v1</strong> · <a href="#results">查看实验结果</a></li>
+<li><input checked="" disabled="" type="checkbox"/><strong>LibRSI v1</strong></li>
 <li><input disabled="" type="checkbox"/><strong>技术报告</strong>即将发布</li>
 <li><input disabled="" type="checkbox"/><strong>LibRSI v2</strong> · 研发中</li>
 <li>……</li>
