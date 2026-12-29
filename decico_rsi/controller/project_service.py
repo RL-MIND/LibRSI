@@ -19,7 +19,7 @@ def main(argv=None):
     parser.add_argument('--model', required=True, help='Existing read-only model weight directory')
     parser.add_argument('--model-name', required=True)
     parser.add_argument('--gpu', type=int, required=True)
-    parser.add_argument('--exclude-gpus', type=int, nargs='*', default=[0,1])
+    parser.add_argument('--exclude-gpus', type=int, nargs='*', required=True, help='List reserved GPUs explicitly, or pass the flag alone for none')
     parser.add_argument('--port', type=int, required=True)
     parser.add_argument('--max-model-len', type=int, default=32768)
     parser.add_argument('--min-free-mib', type=int, default=76000)
@@ -39,7 +39,7 @@ def main(argv=None):
     from librsi.deployment import assert_gpu_allowed
     assert_gpu_allowed(args.gpu,'inference')
     if args.gpu < 0 or args.gpu in args.exclude_gpus:
-        raise ValueError('Requested GPU is excluded; GPU 0/1 are excluded by default')
+        raise ValueError('Requested GPU is invalid or reserved')
     if not 1024 <= args.port <= 65535 or args.max_model_len < 1 or args.min_free_mib < 1:
         raise ValueError('Invalid service port/context/memory budget')
     if not 0 < args.gpu_memory_utilization < 1:

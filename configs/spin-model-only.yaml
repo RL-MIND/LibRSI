@@ -28,10 +28,10 @@ librsi:
 parallel_evaluation:
   enabled: false
 training:
-  gpu: '3'
+  gpu: '1'
   initialization: latest_accepted
   max_training_hours: 12
   gpu_wait_minutes: 30
   gpu_training_reserve_mb: 16384
-# Must point to a NEW Student service owned by this development checkout.
+# Supply a dedicated Student service for this run.
 student_service_ownership: null

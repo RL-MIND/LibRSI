@@ -1,6 +1,6 @@
 {
   "data": "REGENERATED_BY_PREPARE/partition",
-  "seed": 2026100801,
+  "seed": 42,
   "data_training": {
     "min_new_samples": 64,
     "stall_cycles": 3,
@@ -61,18 +61,14 @@
     "data_mixture": "uniform",
     "warmup_ratio": 0.05,
     "max_validation_loss_increase": 0.05,
-    "gpu": "2",
+    "gpu": "1",
     "gpu_min_free_mb": 60000,
     "gpu_wait_minutes": 120,
     "source_weights": {
-      "bfcl/simple_python": 0.125,
-      "bfcl/multiple": 0.125,
-      "bfcl/parallel": 0.125,
-      "bfcl/parallel_multiple": 0.125,
-      "bfcl/multi_turn_base": 0.125,
-      "bfcl/multi_turn_miss_func": 0.125,
-      "bfcl/multi_turn_miss_param": 0.125,
-      "bfcl/multi_turn_long_context": 0.125
+      "bfcl/simple_python": 0.25,
+      "bfcl/multiple": 0.25,
+      "bfcl/parallel": 0.25,
+      "bfcl/parallel_multiple": 0.25
     },
     "gpu_training_reserve_mb": 8192,
     "max_training_hours": 12,
@@ -149,14 +145,10 @@
   "context_overflow_policy": "invalid_comparison",
   "robust_gate": {
     "source_weights": {
-      "bfcl/simple_python": 0.125,
-      "bfcl/multiple": 0.125,
-      "bfcl/parallel": 0.125,
-      "bfcl/parallel_multiple": 0.125,
-      "bfcl/multi_turn_base": 0.125,
-      "bfcl/multi_turn_miss_func": 0.125,
-      "bfcl/multi_turn_miss_param": 0.125,
-      "bfcl/multi_turn_long_context": 0.125
+      "bfcl/simple_python": 0.25,
+      "bfcl/multiple": 0.25,
+      "bfcl/parallel": 0.25,
+      "bfcl/parallel_multiple": 0.25
     },
     "minimum_gain": 0.0,
     "maximum_source_regression": 0.01,
@@ -167,42 +159,26 @@
       "bfcl/simple_python": 40,
       "bfcl/multiple": 40,
       "bfcl/parallel": 40,
-      "bfcl/parallel_multiple": 40,
-      "bfcl/multi_turn_base": 40,
-      "bfcl/multi_turn_miss_func": 40,
-      "bfcl/multi_turn_miss_param": 40,
-      "bfcl/multi_turn_long_context": 40
+      "bfcl/parallel_multiple": 40
     },
     "minimum_meta_groups": {
       "bfcl/simple_python": 16,
       "bfcl/multiple": 16,
       "bfcl/parallel": 16,
-      "bfcl/parallel_multiple": 16,
-      "bfcl/multi_turn_base": 16,
-      "bfcl/multi_turn_miss_func": 16,
-      "bfcl/multi_turn_miss_param": 16,
-      "bfcl/multi_turn_long_context": 16
+      "bfcl/parallel_multiple": 16
     },
     "minimum_final_groups": {
       "audit": {
         "bfcl/simple_python": 40,
         "bfcl/multiple": 40,
         "bfcl/parallel": 40,
-        "bfcl/parallel_multiple": 40,
-        "bfcl/multi_turn_base": 40,
-        "bfcl/multi_turn_miss_func": 40,
-        "bfcl/multi_turn_miss_param": 40,
-        "bfcl/multi_turn_long_context": 40
+        "bfcl/parallel_multiple": 40
       },
       "sealed_test": {
         "bfcl/simple_python": 40,
         "bfcl/multiple": 40,
         "bfcl/parallel": 40,
-        "bfcl/parallel_multiple": 40,
-        "bfcl/multi_turn_base": 40,
-        "bfcl/multi_turn_miss_func": 40,
-        "bfcl/multi_turn_miss_param": 40,
-        "bfcl/multi_turn_long_context": 40
+        "bfcl/parallel_multiple": 40
       }
     },
     "decision_mode": "positive_mean",
@@ -276,24 +252,21 @@
       "max_process_launches": 4
     }
   },
-  "model_training_seed": 2026100801,
+  "model_training_seed": 42,
   "iteration_audit": true,
   "improve_bfcl_tasks": 692,
   "parallel_evaluation": {
-    "enabled": true,
+    "enabled": false,
     "allowed_gpus": [
-      2,
-      3
+      0
     ],
     "excluded_gpus": [
-      0,
       1
     ],
     "primary_gpus": [
-      2,
-      3
+      0
     ],
-    "max_parallel_seeds": 3,
+    "max_parallel_seeds": 1,
     "min_free_memory_mb": 76000,
     "startup_timeout_seconds": 1200,
     "auto_discover": false
@@ -335,11 +308,7 @@
       "simple_python",
       "multiple",
       "parallel",
-      "parallel_multiple",
-      "multi_turn_base",
-      "multi_turn_miss_func",
-      "multi_turn_miss_param",
-      "multi_turn_long_context"
+      "parallel_multiple"
     ],
     "audit_learning_access": false,
     "generation": {
@@ -363,7 +332,7 @@
         "source": "improve_gold_stability_only"
       }
     },
-    "scoring": "bfcl-python-ast-6ea57973c7a6+multiturn-safe-v1",
+    "scoring": "bfcl-python-ast-6ea57973c7a6",
     "training_context_policy": "drop_overlong_then_requalify_v2"
   },
   "harness_search": {
@@ -396,11 +365,5 @@
     "explore_model_after_success": true,
     "freeze_posterior": true,
     "selection_episode_budget": null
-  },
-  "bfcl_multiturn": {
-    "scoring": "bfcl-multiturn-state-response-6ea57973c7a6-safe-v1",
-    "max_steps_per_turn": 20,
-    "generation": "verified_parent_prefix",
-    "same_family_same_split": true
   }
 }

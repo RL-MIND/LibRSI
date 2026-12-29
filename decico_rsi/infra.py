@@ -1,15 +1,7 @@
-"""Infrastructure-failure isolation (修改A).
+"""Separate infrastructure failures from candidate outcomes.
 
-Error classification discipline (preserved across the runtime refactor and
-restored here): an infrastructure failure is NEVER a candidate judgment and
-NEVER enters the bandit's reward signal. r2-r5 evidence: the model arm was
-punished five times for GPU OOM / subprocess crashes (mean reward -0.0056)
-which taught the operator selector to avoid the model arm — the opposite of
-the experiment's goal.
-
-Classification is by stable error signatures in subprocess logs and exception
-text. Unknown training failures pause for inspection; only structured health
-verdicts count as candidate failures.
+Match stable error signatures in subprocess logs and exceptions. Infrastructure
+failures never enter operator rewards. Pause unknown failures for inspection.
 """
 import subprocess
 import time
@@ -50,7 +42,7 @@ INFRA_SIGNATURES = (
     'HTTPConnectionPool',
     'Operation not supported (os error 95)',
     'StoragePreflightError:',
-    'Input/output error',   # EIO on /mnt checkpoints (observed 3x on 2026-09-20)
+    'Input/output error',
     'Errno 5',
     'No space left',
     'Resource temporarily unavailable',

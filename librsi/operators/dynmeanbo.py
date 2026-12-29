@@ -27,8 +27,8 @@ def assert_student_only(config):
         or config.get('serving_requirements',{}).get('teacher') is not None
         or any(config.get(k,{}).get('enabled',False) for k in
             ('operator_assistance','data_assistance','candidate_batch','nested_rsi','parallel_evaluation'))
-        or str(config.get('training',{}).get('gpu'))!='3'):
-        raise ValueError('DynMeanBO requires six alternating DeciCo Data/Model rounds, current Student only, training GPU 3')
+        or not str(config.get('training',{}).get('gpu')).isdecimal()):
+        raise ValueError('DynMeanBO requires six alternating DeciCo Data/Model rounds, current Student only, an explicit training GPU')
 
 
 def parse_prior(text,codec):

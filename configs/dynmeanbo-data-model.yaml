@@ -31,15 +31,15 @@ serving_requirements:
     max_model_len: 131072
   teacher: null
 training:
-  gpu: '3'
+  gpu: '1'
   gpu_min_free_mb: 100000
   gpu_wait_minutes: 30
   initialization: latest_accepted
 parallel_evaluation:
   enabled: false
-  allowed_gpus: [1]
-  primary_gpus: [1]
-  excluded_gpus: [0, 2, 3]
+  allowed_gpus: [0]
+  primary_gpus: [0]
+  excluded_gpus: [1]
 operator_assistance:
   enabled: false
 data_assistance:

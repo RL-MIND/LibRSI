@@ -550,7 +550,7 @@ def run(state, pool_path, config, output, iteration, recipe_history,
                              f'wall_seconds={wall_seconds}; no candidate quality verdict')
         if returncode != 0 or not (adapter_dir / 'adapter_config.json').exists():
             tail = log_text[-600:]
-            # 修改A1: infrastructure casualties are InfraError, not candidate
+            # Infrastructure casualties are InfraError, not candidate
             # verdicts. An empty log with a nonzero rc never started (spawn/env
             # failure) — also infra.
             if looks_like_infra(log_text) or (returncode != 0 and not log_text.strip()):
@@ -587,7 +587,7 @@ def run(state, pool_path, config, output, iteration, recipe_history,
     if result.get('initialization') != initialization:
         raise InspectionRequired('Training result initialization does not match the sealed request')
 
-    # 修改A3: the service must be alive before we hot-load; connection-level
+    # The service must be alive before we hot-load; connection-level
     # failures here are infrastructure, never candidate quality.
     try:
         model_client.ensure_served(BASE_MODEL_NAME)
@@ -631,7 +631,7 @@ def _verify_adapter(name):
 def unload_adapter(name, keep=None):
     """Unload from the serving instance; optionally archive the binaries.
 
-    修改B4: `keep` is a directory (usually <run>/rejected-adapters) that
+    `keep` is a directory (usually <run>/rejected-adapters) that
     receives a copy of the LoRA before the ephemeral /root tree vanishes.
     The currently-served candidate stays usable; the archive makes a later
     free re-battle of a near-miss possible without paying training again.

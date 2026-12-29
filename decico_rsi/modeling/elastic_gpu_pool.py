@@ -27,7 +27,14 @@ def settings(config):
  spec=read_json(value['spec'])
  if file_sha256(value['spec'])!=value['sha256'] or spec.get('version')!=1:
   raise InspectionRequired('Elastic GPU topology changed')
- if (spec['primary_gpu']!=2 or (spec['spares'],config['workers']) not in (([0],2),([0,3],3))
+ if not isinstance(spec.get('spares'),list) or not isinstance(spec.get('endpoints'),dict):
+  raise ValueError('Explicit GPU lanes and endpoints required')
+ lanes=[spec.get('primary_gpu'),*spec['spares']]
+ endpoints=spec['endpoints']
+ if (len(lanes)!=config['workers'] or any(type(g) is not int or g<0 for g in lanes)
+     or len(set(lanes))!=len(lanes) or set(endpoints)!=set(map(str,lanes))
+     or any(not isinstance(url,str) or not url.strip() for url in endpoints.values())
+     or len(set(endpoints.values()))!=len(lanes)
      or spec['model']!=config['student']['name'] or spec['model_path']!=config['student']['path']
      or spec['context']!=config['serving_requirements']['student']['max_model_len']):
   raise ValueError('Elastic pool differs from the fixed physical Student topology')
@@ -67,7 +74,7 @@ def request(payload,backend):
   lanes=lanes[_counter%len(lanes):]+lanes[:_counter%len(lanes)] if lanes else []
   for lane in lanes:
    gpu=lane['gpu'];expected=spec['endpoints'].get(str(gpu))
-   if lane['endpoint']!=expected:raise InspectionRequired('Unauthorized elastic endpoint')
+   if type(gpu) is not int or not expected or lane['endpoint']!=expected:raise InspectionRequired('Unauthorized elastic endpoint')
    candidate=(locks/('gpu-'+str(gpu)+'.lock')).open('a')
    try:fcntl.flock(candidate,fcntl.LOCK_EX|fcntl.LOCK_NB)
    except BlockingIOError:candidate.close();continue

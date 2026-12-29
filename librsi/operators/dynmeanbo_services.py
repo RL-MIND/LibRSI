@@ -44,7 +44,7 @@ class DynMeanServices:
         from controller.assistance_protocol import TrainingHealthRejected
         c=self.context
         gpu=os.environ.get('DECICO_RSI_TRAIN_GPU',str(c.config['training']['gpu']))
-        if c.config.get('protocol')!='operator-v1' and gpu!='3':raise ValueError('DynMeanBO training requires reserved GPU 3; no automatic fallback')
+        if c.config.get('protocol')!='operator-v1' and gpu!=str(c.config['training']['gpu']):raise ValueError('DynMeanBO training requires the configured GPU')
         if file_sha256(c.state['data_path'])!=binding['pool_sha256'] or fingerprint(c.state)!=binding['parent_assets']:
             raise ValueError('DynMeanBO fixed parent assets changed')
         try:

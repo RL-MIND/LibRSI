@@ -1,14 +1,12 @@
 """BFCL batch evaluation with paired seeds, service routing and durable receipts."""
 import concurrent.futures as futures
 import json
-import os
 import threading
 import time
 import traceback
 from collections import Counter
 from pathlib import Path
 
-os.environ.setdefault('OPENAI_API_KEY', 'decico-rsi-local')
 
 from common import AGENT_API_BASE, BASE_MODEL_NAME, digest, read_json, write_json
 from infra import InfraError, InspectionRequired
@@ -282,7 +280,7 @@ def _evaluate_batch_inner(rows, state, config, output, task_records=None):
     if errors:
         write_json(output / 'infra-errors.json', errors)
         # InfraError (not RuntimeError): the rsi_loop retries/pauses instead of
-        # booking a bandit-punishable invalid_candidate (修改A1).
+        # booking a bandit-punishable invalid_candidate.
         raise InfraError(f'evaluation incomplete: {len(errors)} infra errors')
     scored = [r for r in results if r.get('execution_status') != 'not_started']
     not_started = len(results) - len(scored)

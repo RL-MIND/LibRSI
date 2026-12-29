@@ -53,7 +53,7 @@ class SearchTests(TestCase):
 
     def test_webshop_executes_the_literal_action(self):
         from librsi.webshop.evaluation import run_episode
-        row=dict(task_id='demo', category='fixture', split_group='group', split_role='improve')
+        row=dict(task_id='fixture', category='fixture', split_group='group', split_role='improve')
         actions=[]
         def reset(**kw):
             return dict(observation='page', available_actions=['next'], success=False)

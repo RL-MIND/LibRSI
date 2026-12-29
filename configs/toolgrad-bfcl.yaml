@@ -1,9 +1,0 @@
-# BFCL simulator adaptation; original ToolBench profile remains available.
-base: toolgrad.yaml
-librsi:
-  operators:
-    data:
-      name: toolgrad_data
-      params:
-        backend: bfcl
-        negative_ratio: 0.0

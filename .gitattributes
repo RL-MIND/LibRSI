@@ -1,0 +1,4 @@
+# Preserve exact release bytes for checksums and pinned upstream files.
+* -text
+*.pdf binary
+*.png binary

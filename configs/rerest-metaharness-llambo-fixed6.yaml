@@ -1,4 +1,4 @@
-# Stage two, experiment 6: an independent BFCL run from the original Student.
+# An independent BFCL run from the original Student.
 base: rerest.yaml
 iterations: 6
 operators: [data, harness, model]

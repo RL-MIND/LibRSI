@@ -13,4 +13,4 @@ Use synthetic tasks. Remove credentials and private paths.
 Include the method, round and relevant fields from the decision record.
 
 ## Checks performed
-Indicate whether this occurs in the demo, the matrix check or a real run.
+Indicate whether this occurs during static checks or a real run.

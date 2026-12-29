@@ -1,4 +1,5 @@
-"""Frozen auxiliary environments, exported from historical Improve metadata."""
+"""Load the pinned ToolGrad auxiliary environments from a private file."""
+import os
 from pathlib import Path
 
 VERSION = 'toolgrad-simulator-v1'
@@ -8,9 +9,12 @@ CATALOG = Path(__file__).resolve().parents[1] / 'resources/toolgrad_simulator_ca
 
 def environments():
     from common import digest, file_sha256, read_json
-    if file_sha256(CATALOG) != CATALOG_SHA256:
+    path = Path(os.environ.get('LIBRSI_TOOLGRAD_CATALOG') or CATALOG)
+    if not path.is_file():
+        raise FileNotFoundError('BFCL ToolGrad requires the frozen simulator catalog. Set LIBRSI_TOOLGRAD_CATALOG.')
+    if file_sha256(path) != CATALOG_SHA256:
         raise ValueError('ToolGrad auxiliary simulator catalog changed')
-    catalog = read_json(CATALOG)
+    catalog = read_json(path)
     if catalog['version'] != 1 or not catalog['entries']:
         raise ValueError('Invalid simulator catalog')
     result = []

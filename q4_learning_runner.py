@@ -1,6 +1,7 @@
 """Uniform six-round operator-v1 Data and HP runner with durable decisions and audits."""
 import argparse,copy,json,os,sys,time,hashlib,fcntl,traceback
 from pathlib import Path
+os.umask(0o077)
 ap=argparse.ArgumentParser();ap.add_argument('--config',required=True);ap.add_argument('--output',required=True);ap.add_argument('--check',action='store_true');ap.add_argument('--smoke',action='store_true');a=ap.parse_args()
 cfg=json.loads(Path(a.config).read_text());root=Path(__file__).resolve().parent;sys.path[:0]=[str(root),str(root/'decico_rsi')]
 from q4_bootstrap import install

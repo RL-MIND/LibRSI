@@ -1,6 +1,6 @@
 # Contributing to LibRSI
 
-Start from the [demo](librsi/demo.py) and the [protocol](docs/protocol.md). Keep a new method’s search logic independent of the rule that selects the next parent.
+Start from the [protocol](docs/protocol.md). Keep a new method’s search logic independent of the rule that selects the next parent.
 
 ## Add an operator
 
@@ -18,3 +18,12 @@ Document how tasks map to disjoint Improvement, Validation and Test splits. Prov
 Run the [offline checks](docs/verification.md#offline-acceptance) and `python tools/figures.py --check`. Describe changes to behavior, returned artifacts, compatibility and checks performed. If a change requires GPU verification, report the model revision and serving settings separately from the offline checks.
 
 Keep credentials, private endpoints, user paths, prompts from real sessions and generated artifacts out of issues and commits. Use synthetic fixtures in bug reports. The archive checksum list applies to the distributed snapshot.
+
+## Check a release
+
+Review all files before staging. Run `python tools/check_release.py` for a
+local check of tracked paths and selected sensitive patterns. It cannot
+detect every secret. For a release snapshot, stage the intended files,
+run `python tools/check_release.py --write`, stage `SHA256SUMS`, then run
+`python tools/check_release.py --verify`. In an exported snapshot the check
+covers the listed files only.

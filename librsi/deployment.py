@@ -32,14 +32,17 @@ def concurrent_receipt(root, baseline):
     path=Path(path).resolve()
     if not path.is_relative_to(root.resolve()):raise RuntimeError('Concurrent receipt escapes checkout')
     doc=json.loads(path.read_text())
+    roles = (baseline.get('inference_gpu'), baseline.get('training_gpu'))
+    if any(type(g) is not int or g < 0 for g in roles) or len(set(roles)) != 2:
+        raise RuntimeError('Isolation baseline must declare distinct inference and training GPUs')
     if (doc.get('project')!=str(root.resolve()) or doc.get('protected_project')!=baseline['active_project']
             or not identity_alive(doc.get('guardian',{})) or doc.get('host')!=socket.gethostname()
-            or doc.get('inference_gpu')!=2 or doc.get('training_gpu')!=3):
+            or (doc.get('inference_gpu'),doc.get('training_gpu'))!=roles):
         raise RuntimeError('Invalid or expired concurrent deployment receipt')
     hostkey=hashlib.sha256(socket.gethostname().encode()).hexdigest()[:16]
     locks=Path(baseline['active_project'])/'.runtime/resources'/hostkey/'parallel-gpu-leases'
     entries={int(e['gpu']):e for e in doc.get('leases',[])}
-    if set(entries)!={2,3}:raise RuntimeError('Both shared GPU leases are required')
+    if set(entries)!=set(roles) or len(doc['leases'])!=2:raise RuntimeError('Both shared GPU leases are required')
     # Bind each proof to the guardian's exact open descriptor. PCACHE/FUSE
     # mounts can report a different st_dev from the kernel /proc/locks key;
     # fdinfo proves ownership without equating those two device namespaces.
@@ -83,14 +86,14 @@ def assert_execution_allowed(root=None):
     baseline=json.loads(path.read_text())
     receipt=concurrent_receipt(root,baseline)
     if protected_runner_alive(Path(baseline['active_campaign']).parent) and receipt is None:
-        raise RuntimeError('Protected ACE experiment is still active; execution requires verified concurrent GPU leases. No GPU/service/model request was started.')
+        raise RuntimeError('Protected experiment is still active; execution requires verified concurrent GPU leases. No GPU/service/model request was started.')
     return receipt
 
 
 def assert_gpu_allowed(gpu,purpose):
     receipt=assert_execution_allowed()
     if receipt is not None and int(gpu)!=receipt[purpose+'_gpu']:
-        raise RuntimeError('GPU is not assigned to this concurrent SPIN role')
+        raise RuntimeError('GPU is not assigned to this concurrent role')
     return receipt
 
 

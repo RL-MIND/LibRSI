@@ -1,4 +1,4 @@
-Source: user-supplied ace-main.zip
+Source: ACE reference implementation (archived snapshot)
 SHA256: dd97f6db48813f75d6a5c32c30abd38544a13b798d49e5bfee5fc00f006d40c0
 Paper: https://arxiv.org/abs/2510.04618
 Prompts copied without modification. Archive contains no verified Git revision.

@@ -3,7 +3,6 @@ import json
 import tempfile
 import unittest
 from pathlib import Path
-from librsi.demo import demo
 from librsi.operator_v1.schedule import execute
 from librsi.operator_v1.data import Collector
 from librsi.operator_v1.protocol import strict_pairs, common_holdout
@@ -43,8 +42,18 @@ class Protocol(unittest.TestCase):
         self.assertEqual(len({r['split_group'] for r in common_holdout(rows)}),32)
 
     def test_controller(self):
-        d=self.path/'demo'
-        self.assertEqual(demo(d),dict(checkpoint='m1',pool='d1',harness='h0'))
+        d=self.path/'controller'
+        def propose(agent, tasks, memory, spec):
+            if spec['round'] == 3:
+                return None, memory, {'units': 1}
+            agent.update(checkpoint=str(spec['round']), pool='pool-'+str(spec['round']))
+            return agent, memory, {'units': spec['limit']}
+        def score(agent, tasks, stage):
+            return [dict(task_id=r['task_id'], resolved=agent['pool']!='initial') for r in tasks]
+        final=execute(initial=dict(checkpoint='base',pool='initial',harness='fixed'),
+                      schedule=['rerest']*6, operators={'rerest':propose}, rows=self.rows,
+                      evaluate=score, benchmark='fixture', seed=42, output=d)
+        self.assertEqual(final,dict(checkpoint='1',pool='pool-1',harness='fixed'))
         self.assertEqual(len(list(d.glob('*/test.json'))),7)
         self.assertFalse(list((d/'round-3').glob('validation*')))
         self.assertFalse(json.loads((d/'round-3/decision.json').read_text())['nominated'])

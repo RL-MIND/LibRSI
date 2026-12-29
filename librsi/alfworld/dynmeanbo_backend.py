@@ -1,4 +1,4 @@
-"""Dedicated GPU3 training and method-owned GPU2 adapter inference."""
+"""Dedicated training and method-owned adapter inference."""
 import copy
 from pathlib import Path
 from .campaign import bootstrap,Services as BaseServices
@@ -42,7 +42,7 @@ class RemoteBackend(Backend):
   actor=OpenAICompletion(self.api_base,state['model'],600,max_output_tokens=256)
   actor.check();self.clients.append(actor);self.active=Pool(actor);self.identity=state['model'];return self.active
  def close(self):
-  # The GPU2 server is dedicated to this method and stays alive during GPU3 training.
+  # Keep the dedicated inference server alive during training.
   for c in self.clients:c.close()
   self.clients=[];self.active=None;self.identity=None
 

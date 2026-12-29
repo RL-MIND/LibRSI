@@ -1,5 +1,7 @@
 """Initial agent HP pool; frozen seed42, no SFT, no Selection/Audit access."""
 from pathlib import Path
+import os
+os.umask(0o077)
 import json,sys,time,argparse,copy
 from concurrent.futures import ThreadPoolExecutor
 root=Path(__file__).parent;sys.path[:0]=[str(root),str(root/'decico_rsi')]

@@ -12,5 +12,5 @@ def install(cfg):
   import librsi.operators.reasoningbank as rb
   source=inspect.getsource(rb.visible_trajectory)
   if "partial.get('task_sha256')!=digest(row)" in source:
-   source=source.replace("partial.get('task_sha256')!=digest(row)","not __import__('seed2026_verified_partial',fromlist=['bound']).bound(directory,row)")
+   source=source.replace("partial.get('task_sha256')!=digest(row)","not __import__('verified_partial',fromlist=['bound']).bound(directory,row)")
    exec(source,rb.__dict__)

@@ -24,7 +24,6 @@ python tools/figures.py --check
 ```
 
 * Verify the archive contents with `shasum -a 256 -c SHA256SUMS` from its root.
-* Run the README demo and check all seven Test snapshots, including round zero.
 * Run unittest discovery. The suite includes paired regressions, rejection and
   abstention, private memory, pool and weight rollback, isolation under
   changed Test outcomes, accounting limits, artifact drift and ACE tests.

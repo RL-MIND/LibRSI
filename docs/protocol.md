@@ -49,7 +49,7 @@ execution. Rollouts, retries and screening do.
 ## Composing updates
 
 `librsi.operator_v1.schedule.execute` is a dependency-free callback interface.
-See `librsi/demo.py` for a runnable example. Each operator takes an agent,
+Each operator takes an agent,
 Improvement rows, private memory and a spec. It returns a complete agent or
 None, updated memory, and usage with an integer `units` field. Use immutable
 content IDs for checkpoint, pool and harness. A trained adapter must retain
@@ -62,4 +62,4 @@ times for alternation. Compare on the same initial artifacts, task IDs and
 seed. Compare realized costs independently of round counts. The schedule
 helper checks declared units. Real training and execution backends must
 also use the native budget ledgers. Mapping a real model to this API
-requires implementing the callbacks. The standalone demo supplies fixtures.
+requires implementing the callbacks.

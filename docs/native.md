@@ -1,12 +1,18 @@
 # Native runner guide
 
-Use Linux and the extracted source root. Run the offline checks first.
-The `q4_` prefix is historical. Both native runners bind the selected driving
+Use Linux and the repository root. Start with the [GPU quickstart](../README.md#quickstart).
+For the six-round v1 comparison, generate the configuration with
+`librsi.operator_v1.configure`. The optional YAML examples and five-way
+BFCL partitions serve a separate controller. Both native runners bind the selected driving
 model and validate its identity. Use one process per run and a private local
 filesystem for SQLite ledgers. Never share a writable output directory.
 
 ## External inputs
 
+* BFCL with ToolGrad requires a separate frozen simulator catalog. Set
+  `LIBRSI_TOOLGRAD_CATALOG` to its authorized local file before launching.
+  The loader checks the pinned SHA-256 digest. No simulator scenes are
+  bundled. Other methods do not require this file.
 * Supply the unmodified BF16 model directory, including tokenizer and
   `model.safetensors.index.json`. Record the exact revision and verify the
   shards separately. The index hash alone cannot authenticate the weights.
@@ -132,7 +138,7 @@ python q4_vllm_entry.py --model "$MODEL" --served-model-name Qwen3-4B \
   --enable-lora --enable-sleep-mode
 ```
 
-**Request proxy** · Keep the ledger private. It contains prompts and model responses.
+**Request proxy** · Keep the ledger private. It contains complete prompts and model responses for replay. Use a private directory under `.runtime/`. Share only redacted summaries. Never attach request files, deployment receipts or local configurations to an issue.
 
 ```bash
 source .venv/bin/activate

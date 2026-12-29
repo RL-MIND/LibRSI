@@ -1,5 +1,6 @@
 """Materialize one local report config from immutable inputs. No model calls."""
 import argparse
+import os
 import hashlib
 import json
 import sys
@@ -71,13 +72,16 @@ def build(*,root,model_dir,model,benchmark,method,seed,partitions,data_root,run_
     return cfg
 
 def main():
+    os.umask(0o077)
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--model',choices=MODELS,required=True)
     parser.add_argument('--benchmark',choices=COUNTS,required=True)
     parser.add_argument('--method',choices=METHODS,required=True)
     parser.add_argument('--seed',type=int,choices=SEEDS,required=True)
     for k in ('model-dir','partitions','data-root','run-dir','env-python','train-python','pool'):
-        parser.add_argument('--'+k,type=lambda p:Path(p).resolve(),required=k not in ('pool',))
+        # Keep the venv interpreter path even when it points to a symlink.
+        convert = Path.absolute if k.endswith('-python') else Path.resolve
+        parser.add_argument('--'+k, type=lambda p, fn=convert: fn(Path(p)), required=k!='pool')
     for k,n in [('gpu',0),('proxy-port',8001),('upstream-port',8000)]:
         parser.add_argument('--'+k,type=int,default=n)
     args=parser.parse_args()

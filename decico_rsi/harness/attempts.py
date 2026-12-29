@@ -1,9 +1,8 @@
 """Harness attempt ledger: the institutional memory of what was tried.
 
 Every harness round — accepted, rejected, or invalid — appends one entry.
-The ledger is what the next derivation reads (错误归因 + 已有尝试记录 ⇒ 下次
-改进方向), so a rejected hypothesis is never blindly re-proposed and a
-surface that keeps failing visibly accumulates its track record.
+The next proposal uses prior failures and outcomes to avoid repeating
+rejected hypotheses.
 
 Entries: {iteration, suboperator, hypothesis, failure_targets,
           change_excerpt, outcome}

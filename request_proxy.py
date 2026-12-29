@@ -2,6 +2,7 @@
 import argparse,hashlib,http.client,json,os,time,uuid
 from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
 from pathlib import Path
+os.umask(0o077)
 p=argparse.ArgumentParser();p.add_argument('--listen',type=int,required=True);p.add_argument('--upstream',type=int,required=True);p.add_argument('--output',type=Path,required=True);args=p.parse_args();args.output.mkdir(parents=True,exist_ok=True)
 def save(path,value):
  tmp=path.with_suffix('.tmp');tmp.write_text(json.dumps(value,ensure_ascii=False,indent=2));os.replace(tmp,path)
@@ -15,7 +16,7 @@ class Handler(BaseHTTPRequestHandler):
   if post:
    directory=args.output/'requests'/uuid.uuid4().hex;directory.mkdir(parents=True)
    (directory/'request.json').write_bytes(data)
-   record=dict(id=directory.name,started=started,path=self.path,request_sha256=hashlib.sha256(data).hexdigest(),status='in_flight',input_tokens=None,output_tokens=None)
+   record=dict(id=directory.name,started=started,path=self.path.split('?',1)[0].split('#',1)[0],request_sha256=hashlib.sha256(data).hexdigest(),status='in_flight',input_tokens=None,output_tokens=None)
    phase=args.output/'phase.json'
    if phase.exists():record['experiment_phase']=json.loads(phase.read_text())
    save(directory/'receipt.json',record)
@@ -52,7 +53,7 @@ class Handler(BaseHTTPRequestHandler):
       record.update(input_tokens=usage.get('prompt_tokens'),output_tokens=usage.get('completion_tokens'))
     record.update(status='complete' if response.status<400 else 'http_error',http_status=response.status,client_connected_at_end=client_alive,response_sha256=hashlib.sha256(raw).hexdigest())
   except BaseException as exc:
-   if post:record.update(status='transport_error',error=repr(exc))
+   if post:record.update(status='transport_error',error=type(exc).__name__)
    try:self.send_error(502,str(exc))
    except (BrokenPipeError,ConnectionResetError):pass
   finally:
