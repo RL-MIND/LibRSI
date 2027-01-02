@@ -42,3 +42,21 @@ checkpoint. Verify that the trainer reloads the same round parent, request
 accounting is complete, and Test outcomes cannot influence nominations.
 Audit code running under your own permissions and review redistribution
 terms for all additional dependencies and assets.
+
+## Retention across checkpoints
+
+After a run, call `librsi.operator_v1.retention.retention_history(rows, checkpoints)`
+with fixed task rows and an ordered sequence of result panels starting with the
+baseline. Each result needs a stable `task_id` and boolean `resolved`. The helper
+uses the same pairing checks as the gate. It compares each checkpoint to the
+baseline, even if consecutive checkpoints use different task ordering.
+
+Run `python -m unittest discover -s tests -p test_retention.py` for a synthetic
+example. Two candidates each gain one net success. One fixes a single task.
+The other fixes eleven and loses ten. `persistent_loss` lists baseline successes
+lost at every later observation so far. `recovered` lists previously lost
+baseline tasks that pass now. A relapse counts as a current loss again.
+
+Keep this report outside selection. In particular, never feed held-out results
+or task IDs back to an operator. Changes in observed outcomes can reflect
+sampling variation as well as changes in capability.
